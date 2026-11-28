@@ -1,0 +1,84 @@
+name: FBS coupling pilot
+on:
+  push:
+    branches: [experiment/first-coupling-pilot]
+    paths:
+      - .github/workflows/coupling-pilot.yml
+      - experiments/coupling/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONPATH: src
+      MODEL_BASE_URL: https://88api.ai/v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare one-run API upload
+        run: |
+          install -d -m 700 "$RUNNER_TEMP/coupling-private"
+          python experiments/coupling/api_upload.py prepare "$RUNNER_TEMP/coupling-private"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ple-api-request-${{ github.run_id }}
+          path: ${{ runner.temp }}/coupling-private/api-request.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Wait for encrypted API upload
+        timeout-minutes: 25
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python experiments/coupling/api_upload.py receive "$RUNNER_TEMP/coupling-private"
+      - name: Run four independent FBS arms
+        run: |
+          IFS= read -r line < "$RUNNER_TEMP/coupling-private/model.env"
+          export MODEL_API_KEY="${line#MODEL_API_KEY=}"
+          rm -f -- "$RUNNER_TEMP/coupling-private/model.env"
+          python -u experiments/coupling/run.py "$RUNNER_TEMP/coupling-pilot"
+      - name: Remove local credential files
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/coupling-private/model.env" "$RUNNER_TEMP/coupling-private/upload-private.pem"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coupling-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/coupling-pilot/
+          retention-days: 14
+          if-no-files-found: warn
+
+  score:
+    needs: solve
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: coupling-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/coupling-pilot
+      - name: Run isolated blind grader
+        run: |
+          docker pull python:3.12-alpine
+          mkdir -p "$RUNNER_TEMP/coupling-pilot/blind"
+          python experiments/coupling/score.py "$RUNNER_TEMP/coupling-pilot" "$RUNNER_TEMP/coupling-scores.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coupling-scores-${{ github.run_id }}
+          path: ${{ runner.temp }}/coupling-scores.json
+          retention-days: 14
+          if-no-files-found: error
