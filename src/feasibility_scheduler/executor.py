@@ -30,7 +30,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from types import MappingProxyType
 from typing import Any, Awaitable, Callable, Iterable, Mapping, NoReturn
 
@@ -143,6 +143,7 @@ class Executor:
         on_transition: TransitionHook | None = None,
         before_send: SendHook | None = None,
         after_send: SendHook | None = None,
+        observed_constraints: Mapping[str, Iterable[str]] | None = None,
     ) -> None:
         if not isinstance(max_concurrency, int) or max_concurrency < 1:
             raise ValueError("max_concurrency 必须是正整数")
@@ -156,6 +157,14 @@ class Executor:
         self.max_concurrency = max_concurrency
         self.checks = {key: tuple(value) for key, value in (checks or {}).items()}
         self.timing = timing
+        # Experiment-only allowlist: named task predicates, never structural guards.
+        self.observed_constraints = MappingProxyType({
+            tid: frozenset(names) for tid, names in (observed_constraints or {}).items()
+        })
+        declared = {t.id: {c.name for c in t.constraints} for t in self.tasks}
+        for tid, names in self.observed_constraints.items():
+            if tid not in declared or not names <= declared[tid]:
+                raise ValueError(f"unknown observe-only predicate for task {tid!r}")
         self.max_attempts = max_attempts
         self.lease_seconds = lease_seconds
         self.external_gates = dict(external_gates or {})
@@ -191,6 +200,7 @@ class Executor:
                     "task_ids": sorted(self._task_by_id),
                     "max_concurrency": self.max_concurrency,
                     "max_attempts": self.max_attempts,
+                    "observed_constraints": {tid: sorted(names) for tid, names in self.observed_constraints.items()},
                 },
             )
         errors = list(validate_tasks(self.tasks))
@@ -274,24 +284,41 @@ class Executor:
     async def _gate(self, task_id: str) -> Decision:
         """PENDING / RECOVERY_REQUIRED -> FEASIBILITY_CHECK -> READY/BLOCKED/DEFERRED。"""
         task = self._task_by_id[task_id]
-        report = evaluate(task, self.checks.get(task_id, ()))
+        checks = self.checks.get(task_id, ())
+        report = evaluate(task, checks)
+        observed = self.observed_constraints.get(task_id, frozenset())
+        declared = {c.name for c in task.constraints}
+        effective = report
+        # Missing declarations and unexpected evidence remain fail-closed.
+        if observed and task.constraints_declared and all(c.name in declared for c in checks):
+            effective = evaluate(
+                replace(task, constraints=tuple(c for c in task.constraints if c.name not in observed)),
+                tuple(c for c in checks if c.name not in observed),
+            )
         if self.timing is not None:
             result = gate_task(report, self.timing[task_id])
-            decision, truth, reasons = result.decision, result.phi, result.reasons
+            raw_decision, truth, raw_reasons = result.decision, result.phi, result.reasons
+            effective_result = gate_task(effective, self.timing[task_id])
+            decision, reasons = effective_result.decision, effective_result.reasons
         else:
-            decision, truth, reasons = _PHI_DECISION[report.truth], report.truth, report.reasons
+            raw_decision, truth, raw_reasons = _PHI_DECISION[report.truth], report.truth, report.reasons
+            decision, reasons = _PHI_DECISION[effective.truth], effective.reasons
         await self._step(
             task_id,
             TaskState.FEASIBILITY_CHECK,
             "phi_evaluated",
             report.describe(),
-            details={"phi": truth.value, "decision": decision.value, "reasons": list(reasons)},
+            details={"phi": truth.value, "decision": raw_decision.value, "reasons": list(raw_reasons),
+                     "effective_dispatch_decision": decision.value,
+                     "observed_constraints": sorted(observed),
+                     "findings": [{"name": f.name, "verdict": f.verdict.value, "evidence": f.evidence}
+                                  for f in report.findings]},
         )
         await self._step(
             task_id,
             _DECISION_STATE[decision],
             _DECISION_EVENT[decision],
-            "；".join(reasons) or decision.value,
+            ("experiment observation override; " if raw_decision != decision else "") + ("；".join(reasons) or decision.value),
         )
         return decision
 
