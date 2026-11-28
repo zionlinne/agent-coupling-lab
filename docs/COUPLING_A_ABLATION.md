@@ -1,0 +1,5 @@
+# A factor: generic vs domain-specific acceptance
+
+A0 uses fixed generic semantic criteria and a host-controlled reviewer; A1 uses a frozen per-task rubric with the same reviewer or a trusted deterministic domain verifier. Choose one A1 implementation before each domain experiment. Record its version, test/criterion hashes, review model and effort; do not mix variants within a condition. All conditions receive the same original task information, output schema, budgets and Host-controlled verdict policy. Keep hidden final evaluator outside the runner. Invalid or missing reviews and verifier failures never pass.
+
+The adapter supports structured artifacts (not only report strings). The old exploration adapter still requires nonempty report by default. The generic rubric is not a proof of correctness and scripted tests are not evidence of LLM quality. This PR supplies acceptance interfaces, not the actual domain test suites, a live model client or experimental findings. Draft tests have not been executed here.

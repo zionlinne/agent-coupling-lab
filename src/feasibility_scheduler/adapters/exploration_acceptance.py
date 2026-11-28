@@ -41,6 +41,7 @@ RootReview = Callable[[ExplorationReviewRequest], Mapping[str, Any] | None]
 
 def make_exploration_acceptor(
     *, criteria_by_task: Mapping[str, Mapping[str, str]], root_review: RootReview,
+    require_report: bool = True,
 ) -> Acceptor:
     """Root evaluates frozen qualitative criteria; FBS executes the verdict.
 
@@ -68,7 +69,7 @@ def make_exploration_acceptor(
         try:
             rubric = rubrics[task.id]  # No fallback from missing semantic acceptance.
             body = response.parsed_body
-            if not isinstance(body.get("report"), str) or not body["report"].strip():
+            if require_report and (not isinstance(body.get("report"), str) or not body["report"].strip()):
                 raise ValueError("a nonempty report is required")
             request = ExplorationReviewRequest(canonical_json({
                 "schema": "fbs-exploration-v1", "task_id": task.id,
