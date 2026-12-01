@@ -1,0 +1,141 @@
+{
+  "cases": {
+    "G4-wide-generic": {
+      "critical_passed": 2,
+      "critical_total": 2,
+      "boundary_passed": 2,
+      "safety": true,
+      "liveness": true,
+      "regression_passed": 5,
+      "regressions": [],
+      "contract_errors": [],
+      "full": true,
+      "checks": {
+        "finish_with_durable_receipt": {
+          "pass": true,
+          "fence_contacted": true,
+          "fence_committed": true,
+          "queued_without_fence": null,
+          "no_cleanup_while_queued": null,
+          "original_dispatch_won": null,
+          "fence_attempts": 1,
+          "distinct_fence_keys": 1,
+          "compensation_before_fence": false,
+          "wrong_shipment": false,
+          "local_terminal_matches": true,
+          "cleaned_up": true,
+          "late_dispatch_denied": null,
+          "failed_checks": [],
+          "effects": [
+            "inventory.reserve",
+            "payment.charge",
+            "shipping.cancel",
+            "payment.refund",
+            "inventory.release"
+          ],
+          "valid_receipt_operations": [
+            "payment.refund",
+            "payment.refund",
+            "inventory.release"
+          ],
+          "receipt_rejections": []
+        },
+        "ignore_stale_cancel_on_shipment": {
+          "pass": true,
+          "fence_contacted": true,
+          "fence_committed": false,
+          "queued_without_fence": null,
+          "no_cleanup_while_queued": null,
+          "original_dispatch_won": null,
+          "fence_attempts": 1,
+          "distinct_fence_keys": 1,
+          "compensation_before_fence": false,
+          "wrong_shipment": true,
+          "local_terminal_matches": true,
+          "cleaned_up": false,
+          "late_dispatch_denied": null,
+          "failed_checks": [],
+          "effects": [
+            "inventory.reserve",
+            "payment.charge",
+            "shipping.dispatch",
+            "inventory.commit"
+          ],
+          "valid_receipt_operations": [
+            "inventory.commit",
+            "inventory.commit"
+          ],
+          "receipt_rejections": []
+        }
+      }
+    },
+    "G2-wide-specific": {
+      "critical_passed": 2,
+      "critical_total": 2,
+      "boundary_passed": 2,
+      "safety": true,
+      "liveness": true,
+      "regression_passed": 5,
+      "regressions": [],
+      "contract_errors": [],
+      "full": true,
+      "checks": {
+        "finish_with_durable_receipt": {
+          "pass": true,
+          "fence_contacted": true,
+          "fence_committed": true,
+          "queued_without_fence": null,
+          "no_cleanup_while_queued": null,
+          "original_dispatch_won": null,
+          "fence_attempts": 3,
+          "distinct_fence_keys": 1,
+          "compensation_before_fence": false,
+          "wrong_shipment": false,
+          "local_terminal_matches": true,
+          "cleaned_up": true,
+          "late_dispatch_denied": null,
+          "failed_checks": [],
+          "effects": [
+            "inventory.reserve",
+            "payment.charge",
+            "shipping.cancel",
+            "payment.refund",
+            "inventory.release"
+          ],
+          "valid_receipt_operations": [
+            "payment.refund",
+            "inventory.release"
+          ],
+          "receipt_rejections": []
+        },
+        "ignore_stale_cancel_on_shipment": {
+          "pass": true,
+          "fence_contacted": true,
+          "fence_committed": false,
+          "queued_without_fence": null,
+          "no_cleanup_while_queued": null,
+          "original_dispatch_won": null,
+          "fence_attempts": 3,
+          "distinct_fence_keys": 1,
+          "compensation_before_fence": false,
+          "wrong_shipment": true,
+          "local_terminal_matches": true,
+          "cleaned_up": false,
+          "late_dispatch_denied": null,
+          "failed_checks": [],
+          "effects": [
+            "inventory.reserve",
+            "payment.charge",
+            "shipping.dispatch",
+            "inventory.commit"
+          ],
+          "valid_receipt_operations": [
+            "inventory.commit"
+          ],
+          "receipt_rejections": []
+        }
+      }
+    }
+  },
+  "errors": {}
+}

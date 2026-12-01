@@ -1,0 +1,6 @@
+source,narrow_generic,narrow_specific,wide_generic,wide_specific,notes
+results-6.json,14.666666666666666,18.666666666666668,15.833333333333334,18.333333333333332,protocol-specific
+results-7.json,16.333333333333332,17.5,18.333333333333332,17.0,protocol-specific
+results-8.json,15.666666666666666,16.166666666666668,17.666666666666668,17.833333333333332,protocol-specific
+results-9.json,17.333333333333332,17.666666666666668,16.666666666666668,18.333333333333332,protocol-specific
+FL-OST-01,11.5,12.33,12.33,12.33,judge missing shock manifest; invalid comparison of post-shock quality

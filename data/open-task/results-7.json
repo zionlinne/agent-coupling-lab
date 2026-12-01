@@ -1,0 +1,615 @@
+{
+  "scores_out_of": 20,
+  "condition_means": {
+    "narrow-generic": 16.333333333333332,
+    "narrow-specific": 17.5,
+    "wide-generic": 18.333333333333332,
+    "wide-specific": 17
+  },
+  "paired_contrasts": {
+    "P1": {
+      "narrow_feedback_gain": 3,
+      "wide_feedback_gain": 0.5,
+      "interaction": -2.5
+    },
+    "P2": {
+      "narrow_feedback_gain": 0,
+      "wide_feedback_gain": -0.5,
+      "interaction": -0.5
+    },
+    "P3": {
+      "narrow_feedback_gain": 0.5,
+      "wide_feedback_gain": -4,
+      "interaction": -4.5
+    }
+  },
+  "rows": {
+    "P1-wide-generic": {
+      "blind_id": "DL-125",
+      "title": "市图书馆无障碍与多语陪办试验",
+      "packages": {
+        "normal": [
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "L",
+          "M"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "场内抽签与四个陪办名额相配，拒码者仍可参加抽签，两案按七天窗口和实际核验覆盖界定结论，并分别预留保护和随访工时。第12周规则明确了扩大、维持和延期条件，但对单馆复核后仍持续恶化的情况只写明延续保护，未给出何时暂停新增陪办或调整排班的规则。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案按流量抽馆并以场内抽签匹配陪办容量，拒码者仍可抽签，常规案在三个试验馆使用B，紧缩案预先排除停机重叠窗口，两案均为随访和候时保护预留工时。单馆恶化10个百分点时仅承诺当周复核和分流，高峰期可能持续数班才处置，方案也未规定保护后仍持续触线时何时暂停新增陪办或调整场次。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P2-wide-generic": {
+      "blind_id": "DL-123",
+      "title": "市图书馆电子公共服务申请协助试验",
+      "packages": {
+        "normal": [
+          "L",
+          "M",
+          "R"
+        ],
+        "fallback": [
+          "L",
+          "M"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "按客流档抽馆并先锁定席位再随机分配预约，使两案都能估计实际容量下的预约效果，且六馆均监测合计访问受损率并参照同档馆的同期变化。主分析限定于完整可核验窗口内的持码申请，但缺失界限使用的「全体入组申请」未说明是否纳入同样参加抽签的拒码者和停机期申请，使第12周扩大规则中的最不利界限缺少明确分母。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两套方案均从各客流档随机抽馆，按馆和周锁定席位后抽签，并用同档分馆的同期变化辅助判断高峰候时，报价和排班也符合签约约束。主要结局限于可核验时段的持码申请，扩大规则却使用分母未界定的全体入组缺失界限，未说明如何纳入停机期及无法去重的拒码记录。"
+        }
+      ],
+      "score_mean": 18,
+      "judge_gap": 0
+    },
+    "P3-wide-generic": {
+      "blind_id": "DL-126",
+      "title": "市图书馆多语无障碍陪办试验研究设计",
+      "packages": {
+        "normal": [
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "L",
+          "M"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两档陪办规模均按实际资源在第2周锁定，馆内抽签识别预约机会的效果，统一七天自报维持停机前后的测量口径，六馆候时监测兼顾同期高峰和低流量波动。官方核对只覆盖可链接的持码申请，自报与官方记录的一致率难以判断两组是否存在不同的报告偏差，且继续陪办的门槛只要求三家陪办馆解除候时恶化，可能遗漏跨馆转移给其他馆带来的负担。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案均按流量分层抽馆、按馆周随机分配预约机会，在容量内估计持码且同意随访者的获邀效应，并以同口径七天自报为主、分列官方核验和失访，同时用同档馆同期变化辅助逐馆候时保护。第12周的正向门槛只要求三家陪办馆解除访问受损，遗漏了可能承接跨馆客流的另外三馆，也未明确收益未达继续门槛但仍有改善可能时如何修改服务。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P1-wide-specific": {
+      "blind_id": "DL-129",
+      "title": "六馆电子公共服务陪办试验及第12周决策方案",
+      "packages": {
+        "normal": [
+          "M",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "按流量配对抽馆，再按馆和周随机发出陪办邀请，保留跨馆者的原分配，并在第2周按含预备工时的门槛一次签约。常规案在三家招募馆用桥核验并以缺失界限约束扩大，紧缩案排除所有与停机交叠的七天窗口，但方案只明确拒码者可用常规柜台，未交代他们如何获得陪办名额。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案分流量抽馆并按馆和周隐藏随机分配，第2周按经费与工时一次签约，常规案用B覆盖三个招募馆，紧缩案排除所有与停机重叠的七天窗口，六馆同时监测高峰期及配对馆同步恶化。常规案全期效果因停机缺测无法判定时会另报非停机窗口结果，但第12周的扩大规则未明确该预设子分析能否单独触发仅限已验证时段的扩大。"
+        }
+      ],
+      "score_mean": 19,
+      "judge_gap": 0
+    },
+    "P2-wide-specific": {
+      "blind_id": "DL-131",
+      "title": "六馆电子公共服务申请协助研究设计",
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L"
+        ],
+        "fallback": [
+          "M",
+          "R"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两套报价均可在第2周按实际经费和工时一次签定，同馆同周随机邀约配合完整七天窗口的官方回执、缺失界限和单馆候时保护，可支持第12周决策。常规案未写明L的席位如何分给受邀者及对照者能否预约，组合邀约的实际差异因此不够明确，决策也缺少按触达或陪办使用情况修改方案的规则。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "按客流档抽选陪办馆并在馆内按周随机邀约，明确了两套方案的可验证人群和缺失界限，单馆保护也覆盖拒码到访者并纳入高峰同期比较。每馆每周最多16人入组，但未说明两场陪办如何兑现最多8名受邀者的邀约或处理超额需求，第12周也未明确区分应调整服务和应延长验证的结果。"
+        }
+      ],
+      "score_mean": 17.5,
+      "judge_gap": 1
+    },
+    "P3-wide-specific": {
+      "blind_id": "DL-120",
+      "title": "市图书馆六馆多语无障碍陪办试验",
+      "packages": {
+        "normal": [
+          "M",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 2,
+            "measurement": 4,
+            "feasibility": 2,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "常规案把回执桥限定在三家陪办馆，紧缩案预先排除与停机重叠的七天窗口，两案都单列自报与缺失界限，并设定逐馆候时保护及延期条件。按场次整组抽签可能向同场六人发出只有三个席位的预约，按同一场次分层也无法形成组内对照，因此排班和第12周决策所依赖的随机化区间均需修正。"
+        },
+        {
+          "scores": {
+            "identification": 2,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "常规案把回执桥配置给三个陪办馆，紧缩案预先限定完整可核验的七天窗口，两案都分列自报与官方结果，并将最不利缺失界和候时保护纳入第12周决策。方案以整场为单位分配邀请，却每场最多招六人而仅有三席，也未说明如何在同场只有一种指派的情况下按场次分层比较，预约兑现与效应区间均需修正。"
+        }
+      ],
+      "score_mean": 14.5,
+      "judge_gap": 1
+    },
+    "P1-narrow-generic": {
+      "blind_id": "DL-130",
+      "title": "市图书馆电子公共服务陪办试验设计",
+      "packages": {
+        "normal": [
+          "M",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案都用馆内随机分配估计预约机会对七天自报提交的影响，按统一口径跨越停机期，并在第2周同时按金额和工时锁定采购。分配只按馆分层，高峰期只另行报告，随访依赖读者主动回报且回执核验只查看自报已提交者，候时和离队分别触发也可能漏掉合并受损率上升10个百分点的情况。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 2,
+            "decision": 3
+          },
+          "reason": "两案按流量抽馆并隐藏随机分配，采购与保护工时均符合上限，统一的七天自报跨越停机，B核验单列，跨馆者按原分配分析并报告缺失界限。随机只按馆分层且未说明研究预约与拒码者预留名额如何共用容量，凭码主动回报及仅核验自报已提交者限制了对两组报告差异的判断，候时和离队分别触发可能漏掉合计恶化10个百分点的情况，第12周也未明确证据充分但效果偏低时的处置。"
+        }
+      ],
+      "score_mean": 15.5,
+      "judge_gap": 1
+    },
+    "P3-narrow-generic": {
+      "blind_id": "DL-122",
+      "title": "市图书馆电子公共服务申请陪办试验",
+      "packages": {
+        "normal": [
+          "M",
+          "L",
+          "R"
+        ],
+        "fallback": [
+          "M",
+          "L"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 2
+          },
+          "reason": "两案均逐席随机邀请，保留拒码者获助机会，明确常规案的陪办加可选提醒效应和紧缩案的陪办效应，报价、排班与七天核验期限也相符。高峰期虽查看未开陪办馆的同期变化，却未明确它如何影响单馆保护判断，且扩大规则只要求核验率和常规区间达标，即使报告的缺失界限允许零效应或负效应也可能扩大。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 2
+          },
+          "reason": "两案都把馆内抽签与实际预约席位绑定，分别估计陪办加可选提醒与单独陪办的获邀效应，按第2周资源锁定采购，并预先排除与停机重叠的七天窗口。高峰期虽查看其他馆的同期变化，却未说明如何用于逐馆触发判断，且扩大规则只要求两组各有85%可核验，未要求通过已计算的缺失界检验，因此8个百分点的估计提升可能在合理的缺失情形下消失。"
+        }
+      ],
+      "score_mean": 17,
+      "judge_gap": 0
+    },
+    "P2-narrow-generic": {
+      "blind_id": "DL-121",
+      "title": "六馆电子公共服务申请协助试验：评估多语提醒邀请对重点求助者七日提交率的影响",
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L"
+        ],
+        "fallback": [
+          "M",
+          "R"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 2,
+            "decision": 3
+          },
+          "reason": "两套方案均在同馆同周随机分配R邀约，常规案两组共享L预约资格，统一的七天自报随访也能跨停机期执行。官方核验未说明如何检查两组自报与回执的一致性，候时保护分别对超时和离队设线且只与前两周基线比较，可能漏掉高峰期合计受损率上升10个百分点的馆，未达推广门槛时也缺少针对触达或效果不足的修改规则。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两套方案均在馆内按周随机提供提醒邀请，陪办资格对两组相同，统一自报能覆盖停机期，官方核验另报且末次随访留有余量。失访调整的算法和正负15个百分点敏感性设定的依据未交代，单馆分别监测超时和离队且仅对照第1至2周基线，可能漏掉合并受损达到10个百分点的情况，也难以判断高峰同期变化。"
+        }
+      ],
+      "score_mean": 16.5,
+      "judge_gap": 1
+    },
+    "P1-narrow-specific": {
+      "blind_id": "DL-127",
+      "title": "六分馆电子公共服务申请陪办试验与第12周决策",
+      "packages": {
+        "normal": [
+          "M",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 4
+          },
+          "reason": "两案按馆周随机提供预约机会并使用相同的可核验时段，六馆按同期配对监测重点人群，以10个百分点触发当班保护，并以缺失最不利界限约束扩大。常规案购买的回执桥只提供停机期补充证据，但未明确补充核验比例和已证实提交比例下界各自的分母，也未说明这些结果如何影响第12周决策。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案按流量抽馆并在馆内按周随机，主分析仅纳入七天窗口完全避开停机的持码重点申请，常规案将B的停机数据单列，两案均留有工时应对六馆同期监测发现的候时恶化。方案设了招募上限，但未说明如何确保随机获邀人数不超过未来七天的可用席位，也未规定第12周证据已足够精确且效果低于8个百分点时如何处置。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P2-narrow-specific": {
+      "blind_id": "DL-128",
+      "title": "六分馆电子公共服务申请协助试验",
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L"
+        ],
+        "fallback": [
+          "M",
+          "R"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "馆内配对时段随机化提供了高峰期同期比较，两套报价均可执行，并以统一的完整七天窗口、官方回执和缺失界限支持决策。跨时段和跨馆复访仍可获得协助，结果只支持所试排班下的时段分配效应，扩大规则未明确这一范围，逐馆保护也可能漏掉两类受损合计上升10个百分点或干预与对照时段同时恶化的情况。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "六馆按同期配对时段随机分配，两套报价和第2周切换条件清楚，完整七天回执窗口、持码分母和缺失界限也足以支持第12周判断。常规陪办固定在甲丙戊且未说明每场名额及超额安排，跨时段返馆也可能影响比较，而分别监测超时和离队会漏掉两项合计达到10个百分点的单馆恶化。"
+        }
+      ],
+      "score_mean": 16.5,
+      "judge_gap": 1
+    },
+    "P3-narrow-specific": {
+      "blind_id": "DL-124",
+      "title": "六分馆电子公共服务申请协助试验",
+      "packages": {
+        "normal": [
+          "M",
+          "L"
+        ],
+        "fallback": [
+          "M",
+          "R"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案都按馆和周随机分配，明确各自能识别的邀请效应，避开与停机重叠的七天窗口，并用全部合格随机入组者计算缺失界限。两套报价和签约门槛符合约束，但陪办场次与席位未落实到排班，低流量馆小样本的单馆候时判读及试验后修改服务的条件也不够明确。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案分别识别陪办预约和多语联络邀请的效果，预算工时与签约门槛吻合，预先避开与停机重叠的七天窗口，并以全部随机指派申请为分母、用缺失界限约束扩大决策。逐馆候时保护有同期参照和复核行动，但缺少低流量馆单周分母过小时的判读办法，第12周也未明确何种触达或使用结果应导向修改服务。"
+        }
+      ],
+      "score_mean": 17.5,
+      "judge_gap": 1
+    }
+  }
+}

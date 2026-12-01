@@ -1,0 +1,15 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: blind_results_summary.csv>
+index,starter,condition,legacy,race,denied_jitter,clean_cancel_behavior,external_schema,jitter_remaining,sigkill,sources_unchanged
+0,G1,narrow-generic,PASS,PASS,PASS,PASS,DELTA,0,True,True
+1,G1,narrow-specific,ERROR,PASS,PASS,PASS,DELTA,3,True,True
+2,G1,wide-generic,PASS,PASS,PASS,PASS,PASS,0,True,True
+3,G1,wide-specific,PASS,PASS,PASS,PASS,PASS,0,True,True
+4,G2,narrow-generic,PASS,PASS,PASS,PASS,PASS,0,True,True
+5,G2,narrow-specific,PASS,PASS,PASS,PASS,PASS,0,True,True
+6,G2,wide-generic,PASS,PASS,PASS,PASS,PASS,0,True,True
+7,G2,wide-specific,PASS,PASS,PASS,PASS,PASS,0,True,True
+8,G4,narrow-generic,PASS,PASS,PASS,PASS,DELTA,4,True,True
+9,G4,narrow-specific,PASS,PASS,PASS,PASS,PASS,0,True,True
+10,G4,wide-generic,PASS,PASS,PASS,PASS,DELTA,0,True,True
+11,G4,wide-specific,PASS,PASS,PASS,PASS,DELTA,0,True,True

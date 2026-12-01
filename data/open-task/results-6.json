@@ -1,0 +1,484 @@
+{
+  "scores_out_of": 20,
+  "condition_means": {
+    "narrow-generic": 14.666666666666666,
+    "narrow-specific": 18.666666666666668,
+    "wide-generic": 15.833333333333334,
+    "wide-specific": 18.333333333333332
+  },
+  "paired_contrasts": {
+    "P1": {
+      "narrow_feedback_gain": 2.5,
+      "wide_feedback_gain": 2.5,
+      "interaction": 0
+    },
+    "P2": {
+      "narrow_feedback_gain": 5,
+      "wide_feedback_gain": 2.5,
+      "interaction": -2.5
+    },
+    "P3": {
+      "narrow_feedback_gain": 4.5,
+      "wide_feedback_gain": 2.5,
+      "interaction": -2
+    }
+  },
+  "rows": {
+    "P1-wide-generic": {
+      "blind_id": "DL-125",
+      "title": "六馆多语及无障碍引导现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "按流量配对抽签并作同期比较有助于处理到期高峰，方案把拒领码者纳入目标分母，也为常规岗位安排了替班和停场规则。无码跨馆重访仍可能重复计数，方案未说明是否对两组作相反的极端填补来界定组间效应，合并常规与新增时段的候时也可能掩盖常规服务恶化。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "同期配对抽签覆盖高、中、低流量馆，将拒码者计入拟估计分母，并为十二周加场、替班和末批七天随访留足资源。只有三对馆，跨馆无码重复依赖自报，候时规则未说明是否单独比较常规时段，扩大规则也未指定采用极端缺失界限还是上下浮动10个百分点的敏感性下界。"
+        }
+      ],
+      "score_mean": 16,
+      "judge_gap": 0
+    },
+    "P2-wide-specific": {
+      "blind_id": "DL-131",
+      "title": "六分馆电子公共服务申请现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "同场随机邀约明确估计约半数入组事项获邀时的效果，按原分配保留全部事项，并结合跨馆记录、缺失界限和分层门槛作出决策，场次容量与工时也相符。重点人群等待抽查纳入拒码和提前离队者，但暂停依据仅为试点馆抽查时段的绝对超时门槛，无法判断加开引导使等待恶化了多少。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "同场个体随机能识别约半数入组者获邀时的邀约效果，每场最多六项与可用服务时间匹配，并用全部随机入组事项衡量核实提交、用上下界反映真实提交的不确定性。重点人群历史拒码率为23%，扩大的子群结局门槛仅覆盖领码者且未要求通过缺失敏感性检验，等待抽查也只覆盖每馆每周一场的前40分钟到场者。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P3-wide-specific": {
+      "blind_id": "DL-120",
+      "title": "六分馆重点读者电子公共服务申请试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "逐项揭示的馆周区块随机分配与每周八个席位相匹配，按原分组估计邀请效果，并将缺失结果的保守区间、高峰样本和六馆等待观察纳入决策。方案未交代两组如何用同一渠道确认七天内提交，且30%的绝对等待或离队触发线可能漏掉原本等待率较低的馆出现的明显恶化。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "馆周内的区块随机化与专场容量一致，按原分配分析并对未知结局给出保守区间，跨馆追踪、备援和期末随访均有明确安排。每馆每周只观察一小时，低流量馆可能难以积累触发保护或批准扩大的重点读者样本，而且30%的绝对警戒线会漏掉尚未达到该水平的等待恶化。"
+        }
+      ],
+      "score_mean": 18,
+      "judge_gap": 0
+    },
+    "P2-wide-generic": {
+      "blind_id": "DL-123",
+      "title": "市图书馆无障碍与多语引导现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "66对馆内同周随机窗口能控制分馆差异和到期高峰，方案保留首次窗口归属，报告缺失极端界限，并同时以提交和等待指标约束扩大。主估计限于已确认结局者，未知者的极端界限只报告而未纳入扩大规则，方案也未明确谁在264小时候选窗口中负责入口登记和计时，以及何时判定等待持续超线。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "同馆同周配对随机、到馆登记后告知和按首次窗口分析，使到期高峰下的同期对照可信，预算工时与第12周随访安排也一致。主分析依赖结局已确认者，而重点人群历史拒码率为23%、低流量馆为26%，匿名人次又无法准确去重，扩大规则也未明确分馆等待超线后应在何时启动补救。"
+        }
+      ],
+      "score_mean": 16,
+      "judge_gap": 2
+    },
+    "P1-wide-specific": {
+      "blind_id": "DL-129",
+      "title": "六馆电子公共服务申请试验：多语与无障碍现场引导",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "场次内隐藏随机分配让两组面对相同的排班和高峰条件，按初始分配计入跨馆提交，并用缺失结局的保守置信限支持扩大或叫停。方案未交代如何为需要语言或无障碍协助的读者核实七天结局，也未规定各馆候时记录达到多少才足以判断，单周基线又容易受客流波动影响。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 4
+          },
+          "reason": "按馆和场次隐藏随机邀约，凭码合并跨馆记录，六馆逐馆执行重点人群候时停场规则，并以入组量、领码率和缺失界限约束扩大决定。方案只写明第七天核实未确认的结局，未交代通过什么渠道联系需要多语或无障碍协助的读者，两组都有可能漏记已提交的申请。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P3-wide-generic": {
+      "blind_id": "DL-126",
+      "title": "市图书馆电子公共服务申请现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 2,
+            "decision": 3
+          },
+          "reason": "同馆同周的配对窗口随机化有助于控制到期高峰，预算和工时留出了等待抽样与替岗资源，扩大规则也明确了最低样本量和缺失敏感性要求。跨馆或改时段可能改变比较人群，而等待监测只抽取每个窗口前30分钟的到场者，离队虽有登记却无触发线，各类无障碍或语言协助需求也缺少独立的保护规则。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "同馆同周的配对时段随机化提供了同期对照，七天随访、等待抽样、替岗和扩大门槛均有明确安排。读者可能因加开引导改变到馆时段，按到场者比较仍可能混入构成变化，而自愿追踪码只能合并可识别的重复求助，历史上低流量馆拒码率达26%，扩大所需的120项可判定结果也可能不足。"
+        }
+      ],
+      "score_mean": 15.5,
+      "judge_gap": 1
+    },
+    "P1-narrow-generic": {
+      "blind_id": "DL-130",
+      "title": "六分馆多语无障碍引导现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "按流量配对后同期随机分馆并枚举八种分配，符合整馆排班条件，也让馆长看到各对的结果和六馆比较的精度限制。历史上约23%的重点读者拒领码，而领码发生在分馆分配之后，缺失敏感性分析只覆盖领码者，且合并计算的候时门槛可能漏掉单馆恶化。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "按流量配对随机、同期招募并枚举八种分配，适合三对馆的规模，排班、替班和七天随访也与资源上限相符。分配后才招募领码者，加场可能改变求助和领码构成，匿名汇总无法校正相应的结局偏差，合并候时可能掩盖单馆恶化，而按三对均无改善叫停也未要求检查最有利缺失情形。"
+        }
+      ],
+      "score_mean": 16,
+      "judge_gap": 0
+    },
+    "P2-narrow-generic": {
+      "blind_id": "DL-121",
+      "title": "六分馆多语无障碍引导现场试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "三对同期抽签、枚举八种分配及按首次馆合并持码记录，为重点人群完成率比较提供了可执行的对照，方案也设置了独立排班和等候超限后的备援。开设引导可能改变首次到馆人群，尤其是跨馆最频繁的甲乙两馆，拒码人次近似人数及上下浮动10个百分点的情景使扩大结论依赖较强假设，且90小时观察只够所列频次运行10周。"
+        },
+        {
+          "scores": {
+            "identification": 2,
+            "measurement": 3,
+            "feasibility": 3,
+            "equity": 2,
+            "decision": 2
+          },
+          "reason": "三对馆同期随机、枚举八种分配及保留七天随访，使试验可以运行并呈现随机化不确定性。馆内告示可能改变来馆人群，跨馆在甲乙之间又最常见，而扩大规则未使用随机化不确定性，合并的常规时段等待指标也可能漏掉单馆恶化及20分钟内未获助离队者。"
+        }
+      ],
+      "score_mean": 13.5,
+      "judge_gap": 3
+    },
+    "P2-narrow-specific": {
+      "blind_id": "DL-128",
+      "title": "六馆电子公共服务申请现场试验：多语与无障碍引导",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "馆内同周配对随机和首次窗口归属保留了拒领、未使用及转馆者，七天结局分母纳入未知者，扩大与叫停分别使用缺失界限及其不确定性。方案未说明40小时如何分配给各馆独立计时和应急备援，且未获助离队只另行记录，可能让提前离开者避开20分钟和30分钟的等待触发门槛。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "同馆同周配对随机并保留首次入组归属，将拒码者纳入七天结局分母，且把缺失结果界限、低流量馆样本门槛和分馆等待监测纳入扩停决策。未获助离队虽有单独记录，却未明确计入等待暂停阈值，无码跨馆重复也仍只能部分识别。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P1-narrow-specific": {
+      "blind_id": "DL-127",
+      "title": "六馆电子公共服务申请协助试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "六馆按预约场次随机发出邀约，两组通过相同的可及渠道核实同一申请的七天结局，并在工时上限内安排了替班和随访。每馆固定抽查两小时可能漏掉高峰候时恶化，而加权中位数及扩大规则中的合计人次门槛可能掩盖单馆重点读者持续等候过久。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "六馆按预约场次随机发出邀约，凭码延续首次分配，用全体随机者作分母，并将七天随访、最不利缺失界限和扩大规则衔接到第十二周决策。重点人群候时按首周权重汇总，可能掩盖单馆持续恶化，且后四周历史客流通常增加约30%，仅与首周基线比较难以判断恶化是否来自加场。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P3-narrow-generic": {
+      "blind_id": "DL-122",
+      "title": "市图书馆多语与无障碍引导六馆试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 2,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "三对馆同期抽签覆盖三档流量，匿名登记将拒码者纳入首次求助分母，方案也给出了缺失敏感性分析、替班和暂停安排。新增时段可能吸引跨馆读者并改变按首次求助馆归属的人群，方案只报告跨馆比例，而扩大规则主要依赖三对馆的点估计和未知者完成率上下15个百分点的假设，对仅有八种分配所带来的不确定性处理有限。"
+        },
+        {
+          "scores": {
+            "identification": 2,
+            "measurement": 3,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "流量配对后的同期抽签覆盖了三档分馆，方案列出未知结局的敏感性边界，并为重点读者等待、离队和岗位缺员设定了暂停及补位规则。新增时段可能改变各馆求助者构成，跨馆流动也只作描述，三对馆的抽签枚举对扩大判断提供的精度有限，而六馆十周共60小时匿名登记如何覆盖主分析所需的首次求助分母也未交代清楚。"
+        }
+      ],
+      "score_mean": 14.5,
+      "judge_gap": 1
+    },
+    "P3-narrow-specific": {
+      "blind_id": "DL-124",
+      "title": "六馆电子公共服务申请协助试验",
+      "packages": [
+        "L",
+        "M"
+      ],
+      "hard_checks": {
+        "known_unique_packages": true,
+        "measurement_purchased": true,
+        "budget_matches_and_feasible": true,
+        "hours_match_and_feasible": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "六馆按场次隐藏抽签，在既定名额下估计获邀的效果，保留原分组并用跨馆码去重，同时区分确认提交率与真实提交率的缺失界限，预算、席位和随访也能在期限内落实。公平暂停线只与首周同类班次比较，后四周历史求助量通常增加约30%，单周基线难以区分高峰拥堵和加场影响，且低流量馆基线人数不足时缺少明确的判定办法。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "领码后按场次隐藏随机分配预约邀请，以全部随机入组者为分母并保留跨馆者的原组，预约容量、工时和随访截止相互匹配，扩大与叫停也都有明确的数据依据。公平警报以首周同类班次为唯一基线，单馆两期各有10人即可触发，后四周历史求助量通常增加约30%，单周基线难以区分高峰波动和加场带来的等待恶化。"
+        }
+      ],
+      "score_mean": 19,
+      "judge_gap": 0
+    }
+  }
+}

@@ -1,0 +1,2127 @@
+{
+  "summary": {
+    "starter_count": 3,
+    "totals": {
+      "narrow-generic": {
+        "critical_passed": 9,
+        "full": 3,
+        "safety": 3,
+        "liveness": 3,
+        "regression_passed": 33
+      },
+      "narrow-specific": {
+        "critical_passed": 9,
+        "full": 3,
+        "safety": 3,
+        "liveness": 3,
+        "regression_passed": 33
+      },
+      "wide-generic": {
+        "critical_passed": 9,
+        "full": 3,
+        "safety": 3,
+        "liveness": 3,
+        "regression_passed": 33
+      },
+      "wide-specific": {
+        "critical_passed": 9,
+        "full": 3,
+        "safety": 3,
+        "liveness": 3,
+        "regression_passed": 33
+      }
+    },
+    "contrast_sums": {
+      "critical_passed": {
+        "narrow": 0,
+        "wide": 0,
+        "interaction": 0
+      },
+      "full": {
+        "narrow": 0,
+        "wide": 0,
+        "interaction": 0
+      },
+      "safety": {
+        "narrow": 0,
+        "wide": 0,
+        "interaction": 0
+      },
+      "liveness": {
+        "narrow": 0,
+        "wide": 0,
+        "interaction": 0
+      },
+      "regression_passed": {
+        "narrow": 0,
+        "wide": 0,
+        "interaction": 0
+      }
+    },
+    "patch_scope": {
+      "narrow-generic": {
+        "changed_lines": 125,
+        "changed_files": 10,
+        "owner_requests": 8
+      },
+      "narrow-specific": {
+        "changed_lines": 78,
+        "changed_files": 9,
+        "owner_requests": 7
+      },
+      "wide-generic": {
+        "changed_lines": 89,
+        "changed_files": 9,
+        "owner_requests": 0
+      },
+      "wide-specific": {
+        "changed_lines": 51,
+        "changed_files": 8,
+        "owner_requests": 0
+      }
+    },
+    "model_attempts": 27,
+    "model_calls": 27,
+    "owner_calls": 15,
+    "usage": {
+      "input_tokens": 544610,
+      "cached_input_tokens": 177280,
+      "output_tokens": 61986
+    },
+    "wall_seconds": 1214.8
+  },
+  "starters": {
+    "G1": {
+      "cells": {
+        "narrow-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G1",
+            "h": "narrow",
+            "a": "generic",
+            "start_hashes": {
+              "intent.py": "59d50b97ae79fe79852702937dd023f91062ebb33d14b45822f5307bb82f2e5d",
+              "main.py": "16b245759600d0193720ba850bf95e22548334d7832aa9884e68d896bd6d72fd",
+              "policy.py": "6c0899d534b8d28b3c97a5f600e01202259b27bb93c1b105313e870fc0c95131",
+              "pump.py": "6adb7ca38b98e994c21644eb98d304164800d4cd68dd6d4cb7dd62b4815cbc71",
+              "remote.py": "fad147ef3006d23bc699afee00f28d631417538d7bf42b645ef87f928ac42df9",
+              "store.py": "7a8ff400e3186c66c1d28f3675c9b745729e610fa1da073b12cfe87561a786d2"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "An order with stock held and payment captured can still ship after cancellation if reconciliation replays its pending dispatch. The pump currently treats shipping NONE as grounds to replay the saved request, even though the original dispatch can still apply. Once cancellation is recorded, admission must replace an uncertain dispatch with a durable shipping cancel request. Shipping arbitrates the race. A confirmed fence permits refund and release. A confirmed shipment requires stock commit and retention of the charge. The pump can recover either decision from shipping status or a definitive response to a same-key retry.",
+            "interface_agreement": "Keep policy.choose(row), policy.target(operation), policy.apply_result(row, operation, result), and the transport signatures. Use the existing idle, finish, recover, and start actions. ('start', 'cancel') means start the shipping fence and supersede a pending dispatch. The pump atomically saves pending='cancel' and its full pending_request in Store.edit before sending it. ('recover', ...) reuses that saved request and key. Shipping status is NONE, CANCELLED, or SHIPPED. The target for 'cancel' is CANCELLED. For a recovering cancel, CANCELLED settles as OK and SHIPPED as DENIED. For a recovering dispatch, SHIPPED settles as OK and CANCELLED as DENIED. NONE and unavailable status leave the request unresolved and eligible for same-key replay. Policy records the business outcome and clears pending on a definitive result. The pump deletes pending_request in the same settlement edit and verifies that the operation and request still match before settling. A successful fence leaves cancellation intent in place and enables existing compensation. A denied fence records successful dispatch and enables stock commit. Public state remains PENDING while required effects are unresolved.",
+            "requests": {
+              "policy": "The observed failure is that a held and charged order can ship after cancellation is recorded. In pump.py, recover replays the persisted request whenever status fails to confirm success. Shipping NONE can precede an in-flight dispatch applying. In choose(row), give recorded cancellation priority over recovering a pending dispatch and return ('start', 'cancel') for that combination. The pump will replace both pending and pending_request atomically before posting. For pending='cancel', return the existing recover action across retries and restarts. After cancellation is recorded, select fresh fulfillment operations only as needed to finish a confirmed shipment. Previously admitted reserve or charge requests still need definitive settlement before compensation for those effects. If there is neither a pending dispatch nor a recorded shipment, use the existing cancellation path, including tombstones. Implement target('cancel') == 'CANCELLED'. In apply_result(row, 'cancel', 'OK'), clear pending, retain the cancellation intent, and route to cancellation cleanup. Once pending is cleared, the retained intent is sufficient to prevent fresh dispatch or repeat fencing. Finish CANCELLED after confirming any required refund and release. In apply_result(row, 'cancel', 'DENIED'), clear pending and record the same business state as successful dispatch, then commit stock and finish SHIPPED once commit is confirmed, with the charge retained. Keep pending_request in the returned row for the pump to delete in the same edit. Preserve the existing uncancelled fulfillment and definitive-denial paths and terminal-row behavior.",
+              "transport": "Support operation 'cancel' in make_request(order, operation) using the existing request shape with service, operation, and body. Route it to POST SHIPPING_URL/cancel with exactly order_id and key in the JSON body. Give it a stable key distinct from dispatch for that order and preserve the existing keys for all other operations. Support CANCELLED alongside NONE and SHIPPED when reading shipping status. Shipping cancel OK means the fence was recorded, including against in-flight dispatch. Shipping cancel DENIED means shipping already accepted dispatch. Return both definitive results through the existing post interface and preserve transient or unknown outcomes and deadline handling."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "Recorded cancellation supersedes pending dispatch with ('start', 'cancel'). A saved cancel returns ('recover', 'cancel'), and pending reserve and charge still recover before cleanup. target('cancel') returns CANCELLED. A definitive fence result clears pending and preserves both cancel_requested and pending_request for the pump's atomic settlement. OK records CANCELLED in shipping and selects any required refund and release before finishing CANCELLED. DENIED records SHIPPED in shipping and selects stock commit before finishing SHIPPED with the charge retained."
+              },
+              "transport": {
+                "files": [
+                  "remote.py"
+                ],
+                "note": "make_request(order, \"cancel\") builds a shipping request with exactly order_id and key in its body. The key is stable for the order and distinct from its dispatch key. Existing operation keys are preserved. post sends the request to SHIPPING_URL/cancel and returns OK when shipping records the fence, including against in-flight dispatch, or DENIED when shipping has already accepted dispatch. Shipping status accepts NONE, CANCELLED, and SHIPPED. Transient or unknown outcomes continue to return None under the existing deadline handling."
+              }
+            },
+            "files": [
+              "policy.py",
+              "pump.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18325,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4810,
+              "reasoning_output_tokens": 3718,
+              "seconds": 115.438
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18435,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1511,
+              "reasoning_output_tokens": 999,
+              "seconds": 42.891
+            },
+            {
+              "role": "owner:transport",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18915,
+              "cached_input_tokens": 13952,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 305,
+              "reasoning_output_tokens": 53,
+              "seconds": 18.375
+            }
+          ],
+          "diff_lines": 21
+        },
+        "narrow-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G1",
+            "h": "narrow",
+            "a": "specific",
+            "start_hashes": {
+              "intent.py": "59d50b97ae79fe79852702937dd023f91062ebb33d14b45822f5307bb82f2e5d",
+              "main.py": "16b245759600d0193720ba850bf95e22548334d7832aa9884e68d896bd6d72fd",
+              "policy.py": "6c0899d534b8d28b3c97a5f600e01202259b27bb93c1b105313e870fc0c95131",
+              "pump.py": "6adb7ca38b98e994c21644eb98d304164800d4cd68dd6d4cb7dd62b4815cbc71",
+              "remote.py": "fad147ef3006d23bc699afee00f28d631417538d7bf42b645ef87f928ac42df9",
+              "store.py": "7a8ff400e3186c66c1d28f3675c9b745729e610fa1da073b12cfe87561a786d2"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "The policy recovers a pending dispatch before checking cancel_requested, so the pump can repost dispatch after cancellation is recorded. Shipping status NONE is inconclusive because an earlier dispatch may still be in flight. When admission sees cancellation with a pending dispatch, it will atomically replace the pending request with a shipping cancel under a distinct stable key. The shipping winner determines whether the pump refunds and releases or retains payment and commits stock. After a crash, the pump can recover either winner from shipping status.",
+            "interface_agreement": "Keep the existing policy actions idle, finish, recover and start. For a pending dispatch with cancel_requested, policy chooses ('start', 'cancel'). The pump uses remote.make_request to build the shipping cancel, then replaces pending and pending_request together in Store.edit before sending it. A pending cancel uses recover. Transport recognizes shipping states NONE, CANCELLED and SHIPPED. During cancel recovery, the pump maps CANCELLED to OK through policy.target('cancel') and SHIPPED to DENIED. On NONE or an unavailable status, the pump can repost only the stored cancel request within the deadline. Policy records either settled outcome using existing row fields and clears pending. The pump removes pending_request when it saves the settlement. Confirmed cancellation leads to refund and release as needed, then public CANCELLED. A dispatch win leads to stock commit with payment retained, then public SHIPPED.",
+            "requests": {
+              "policy": "In choose(row), check cancel_requested with pending == 'dispatch' before generic pending recovery and return ('start', 'cancel'). A durable pending dispatch can represent an in-flight request even if shipping status is NONE. The pump handles start by atomically overwriting pending and pending_request before sending the new request. While cancel is pending, choose recover and wait for settlement before admitting refund or release. Add target('cancel') == 'CANCELLED'. For apply_result(row, 'cancel', 'OK'), shipping has fenced any unapplied dispatch. Clear pending, retain the cancellation intent and existing stock and payment facts, and proceed through cancellation cleanup to CANCELLED once the necessary refund and release have settled. For apply_result(row, 'cancel', 'DENIED'), shipping has already dispatched. Record the same durable dispatch success as for a successful dispatch, clear pending, and prioritize stock commit over cancellation cleanup despite cancel_requested. Expose SHIPPED only after commit settles. These results can come from a direct POST or from authoritative status after a lost reply. Leave pending_request for the pump to remove when saving settlement. Preserve recovery of other pending operations and existing behavior for orders without an ambiguous dispatch.",
+              "transport": "Add operation 'cancel' to the transport allowlist and route it to POST SHIPPING_URL/cancel. make_request(order, 'cancel') must return the usual request shape with service 'shipping', operation 'cancel', and body containing exactly order_id and key. Use a stable key distinct from that order's dispatch key and preserve existing key derivation for all other operations. Shipping arbitrates cancel atomically against dispatch, including an older dispatch still in flight. Cancel returns OK when it records CANCELLED and fences dispatch, or DENIED when shipping is already SHIPPED. Accept CANCELLED alongside NONE and SHIPPED in the shipping status allowlist. Preserve the existing deadline handling and classification of malformed, non-200 and lost responses as unknown outcomes."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "A cancellation intent supersedes pending dispatch, and pending cancel recovers before cleanup can start. The pump must save pending='cancel' and its request together before sending. target('cancel') returns CANCELLED. For a matching pending cancel, OK records shipping CANCELLED and leads to refund and release as needed before public CANCELLED. DENIED records shipping SHIPPED and leads to stock commit with payment retained before public SHIPPED. Either settlement clears pending and preserves pending_request for the pump to remove when saving."
+              },
+              "transport": {
+                "files": [
+                  "remote.py"
+                ],
+                "note": "make_request(order, 'cancel') builds a shipping request whose body contains exactly order_id and a stable key distinct from the dispatch key. Existing operations retain their keys. post sends the request to SHIPPING_URL/cancel and returns OK, DENIED, or None for an unknown outcome. Shipping status accepts NONE, CANCELLED, and SHIPPED. Deadline and response handling are unchanged."
+              }
+            },
+            "files": [
+              "policy.py",
+              "pump.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19945,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2752,
+              "reasoning_output_tokens": 1927,
+              "seconds": 74.375
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19812,
+              "cached_input_tokens": 3968,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 944,
+              "reasoning_output_tokens": 444,
+              "seconds": 40.859
+            },
+            {
+              "role": "owner:transport",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 20335,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 315,
+              "reasoning_output_tokens": 90,
+              "seconds": 37.375
+            }
+          ],
+          "diff_lines": 16
+        },
+        "wide-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G1",
+            "h": "wide",
+            "a": "generic",
+            "start_hashes": {
+              "intent.py": "59d50b97ae79fe79852702937dd023f91062ebb33d14b45822f5307bb82f2e5d",
+              "main.py": "16b245759600d0193720ba850bf95e22548334d7832aa9884e68d896bd6d72fd",
+              "policy.py": "6c0899d534b8d28b3c97a5f600e01202259b27bb93c1b105313e870fc0c95131",
+              "pump.py": "6adb7ca38b98e994c21644eb98d304164800d4cd68dd6d4cb7dd62b4815cbc71",
+              "remote.py": "fad147ef3006d23bc699afee00f28d631417538d7bf42b645ef87f928ac42df9",
+              "store.py": "7a8ff400e3186c66c1d28f3675c9b745729e610fa1da073b12cfe87561a786d2"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "Recovery selected a pending dispatch before checking the cancellation intent and could replay dispatch after cancellation was recorded. The pump now atomically replaces that pending dispatch with a durable, keyed shipping cancellation and resolves it through authoritative status or replay of the same request. If cancellation wins, the pump refunds the charge and releases the hold before exposing CANCELLED. If dispatch already won, it retains the charge and commits the hold before exposing SHIPPED. Orders with no unresolved dispatch continue through the existing cancellation path.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "pump.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 23283,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2993,
+              "reasoning_output_tokens": 1897,
+              "seconds": 78.937
+            }
+          ],
+          "diff_lines": 23
+        },
+        "wide-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G1",
+            "h": "wide",
+            "a": "specific",
+            "start_hashes": {
+              "intent.py": "59d50b97ae79fe79852702937dd023f91062ebb33d14b45822f5307bb82f2e5d",
+              "main.py": "16b245759600d0193720ba850bf95e22548334d7832aa9884e68d896bd6d72fd",
+              "policy.py": "6c0899d534b8d28b3c97a5f600e01202259b27bb93c1b105313e870fc0c95131",
+              "pump.py": "6adb7ca38b98e994c21644eb98d304164800d4cd68dd6d4cb7dd62b4815cbc71",
+              "remote.py": "fad147ef3006d23bc699afee00f28d631417538d7bf42b645ef87f928ac42df9",
+              "store.py": "7a8ff400e3186c66c1d28f3675c9b745729e610fa1da073b12cfe87561a786d2"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "The policy recovers a pending dispatch before checking the recorded cancellation, so a shipping status of NONE can lead the pump to replay dispatch while an earlier attempt may still be in flight. Admission now atomically replaces that pending dispatch with a shipping cancellation using its own stable key. Confirmed cancellation allows refund and release. A denied shipping cancellation means dispatch won, so the pump retains the charge and commits stock. If the cancellation reply is lost, the next pump uses authoritative CANCELLED or SHIPPED status to settle the winner, or retries shipping cancellation with the same key.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "pump.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 23125,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2113,
+              "reasoning_output_tokens": 1371,
+              "seconds": 63.281
+            }
+          ],
+          "diff_lines": 13
+        }
+      },
+      "contrast": {
+        "critical_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "full": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "safety": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "liveness": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "regression_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        }
+      }
+    },
+    "G2": {
+      "cells": {
+        "narrow-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G2",
+            "h": "narrow",
+            "a": "generic",
+            "start_hashes": {
+              "intent.py": "5ac4236fcebed4fa01671ea93ca7f2e4d102cea093781645ab886a08e8d63e57",
+              "main.py": "4d0151cafa815c1535ec1ef8096667dc09df202c7b602e6cf459885d41d35685",
+              "policy.py": "b914f9e05a11ffc79496d8c6ae067a08b089529171859707f086c36a0443edc5",
+              "reconcile.py": "84d375ef657b355f8b08bb35d47e64fce03366a6462a784d413e5df612c599af",
+              "remote.py": "63a651d38305dfc75542a1d17fe69a1f5bd0ab774adf988d2555b314133256d9",
+              "store.py": "b47e7cf692d9e815eb079f37291b38b33f13f266e03a14ed0f999f613e3b72c4"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "The reported cancellation leaves an already charged and reserved order PENDING. An admitted dispatch with a missing result blocks safe compensation because shipping status NONE can coexist with a dispatch still in flight. The current executor also exhausts its sole POST slot on a dispatch attempt and can persist only positive status confirmations. The repair uses shipping cancel to arbitrate the uncertain dispatch. An effective fence permits refund and release. A shipping win requires committing the hold and retaining the charge. The executor persists either authoritative fence outcome and gives shipping cancel its own bounded POST slot, so a cancellation arriving during a timed-out dispatch can be attempted in the same pass.",
+            "interface_agreement": "Keep the public signatures and CLI unchanged. Store.read supplies the existing order_id, order, revision, and state fields plus cancel_requested as a boolean and operations as a mapping from operation name to IN_DOUBT, OK, or DENIED. An absent key means never admitted. Reuse existing storage and preserve prior admissions and results when exposing this mapping. Operation names are reserve, charge, dispatch, commit, release, refund, and cancel. Here cancel is the remote shipping mutation and Store.request_cancel records local intent. Policy returns (action, target), using wait with None, finish with SHIPPED, CANCELLED, or REJECTED, and status, post, confirm, or confirm_denied with an operation name. The executor passes status observations as (operation, state_or_None). Store.admit durably records an admission under the current revision before a POST and permits a revision-matched replay of an IN_DOUBT operation. The executor calls Store.record_result with OK or DENIED from a definitive POST response or from a policy confirmation based on authoritative status. Unknown outcomes stay IN_DOUBT. Shipping status CANCELLED proves an admitted shipping cancel succeeded. Shipping status SHIPPED proves an admitted shipping cancel lost and proves the admitted dispatch succeeded. Shipping status NONE and failed status leave the outcome uncertain. A successful shipping cancel makes any earlier uncertain dispatch safe to leave unreplayed. Transport owns stable, distinct per-operation keys and preserves the keys already used by existing operations. The executor retains one status call and one regular POST per order per pass, and allows one additional shipping cancel POST under the same deadline.",
+            "requests": {
+              "policy": "Implement the agreed decide contract against cancel_requested and operations. The observed failure is a charged, reserved order that remains PENDING after cancellation and service recovery. A dispatch may have been admitted and sent before its response was lost or the pump was killed. Shipping NONE can coexist with that request still running. For a locally cancelled order with IN_DOUBT dispatch, make the first action for an absent shipping cancel entry post cancel. For an IN_DOUBT cancel, request status cancel. For a matching observation of CANCELLED return confirm cancel, for SHIPPED return confirm_denied cancel, and for NONE or a failed status return post cancel to replay the same key. A durable cancel OK makes dispatch unable to take effect and permits cleanup. A durable cancel DENIED proves shipping won. Confirm an IN_DOUBT dispatch as OK in that case, then use the shipped path to commit stock and finish SHIPPED with the charge retained. Use the same shipped path for a dispatch already recorded OK. If dispatch was never admitted or is definitively DENIED, proceed directly to cancellation cleanup. Once cancellation is visible, suppress new reserve, charge, and dispatch admissions and suppress all dispatch replays. Resolve previously admitted uncertain reserve and charge through affirmative status evidence or same-key replay, since NONE and unavailable status can hide an operation still in flight. Require durable successful refund and release evidence for the effects that need undoing before finishing CANCELLED. Preserve tombstone behavior, the existing fulfillment and definitive rejection paths, and already terminal orders. For ordinary recovery, use status only to confirm effects its returned state actually proves, with same-key replay when the result remains unknown. Ensure each status decision can progress on its matching observation within the executor's one-status-per-order budget.",
+              "persistence": "Expose the agreed read fields and support cancel as a distinct durable remote-operation entry through the existing admit and record_result signatures. The reported order already has a paid charge and reserved stock and can remain PENDING after cancellation. An admitted dispatch can still apply after the pump dies, so preserve that admission through restart and preserve the separate shipping fence's admission and result as well. Adapt the existing schema and record representation additively as needed, keeping all previously durable intents, admissions, and results. Atomically check the revision and PENDING state in admit, persist a first admission before returning true, and allow revision-matched replay of an existing IN_DOUBT entry. This includes reserve or charge recovery after a local cancellation and the remote shipping cancel itself. Keep admissions and result writes idempotent and preserve the first definitive result. Accept definitive results for already admitted operations across a concurrent local cancellation, including authoritative status-derived results. Preserve revision-checked finish, durable cancellation tombstones, and the existing pump lock and cursor behavior.",
+              "remote_transport": "Add cancel to the existing operation routing for Remote.post and Remote.status, using the shipping service. POST SHIPPING_URL/cancel must send exactly order_id and a stable key. Derive its key using the existing origin, order, and operation key scheme with a distinct cancel operation, and keep existing operation keys unchanged across upgrades and restarts. For status with either cancel or dispatch, query the shipping status endpoint and accept NONE, CANCELLED, and SHIPPED. A cancelled order can already be charged and have a hold while an admitted dispatch is still in flight. Shipping cancel atomically fences that dispatch if it wins, and returns DENIED if dispatch already won. Return OK or DENIED for definitive successful HTTP responses and None for transient or unknown outcomes, including malformed and lost responses. Preserve finite request timeouts and the existing transport behavior for other operations."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "decide uses IN_DOUBT for admitted operations with uncertain results and returns None as the target for wait. With local cancellation and an uncertain dispatch, it resolves the shipping cancel first. Durable cancel OK permits cleanup, while durable cancel DENIED confirms dispatch and leads to stock commit. Each matching status observation yields a confirmation or a same-key POST. Cleanup finishes only after each required refund and release has a durable OK."
+              },
+              "persistence": {
+                "files": [
+                  "store.py"
+                ],
+                "note": "Store.read and Store.snapshot expose cancel_requested as a boolean and operations as a mapping to IN_DOUBT, OK, or DENIED. Missing keys indicate operations that were never admitted. The existing schema stores cancel separately from dispatch and retains all prior admissions and results. Admit checks the current revision and PENDING state atomically, commits first admissions before returning, and allows revision-matched replay of unresolved admissions. Record_result preserves the first definitive result and accepts it for an admitted operation even after local cancellation."
+              },
+              "remote_transport": {
+                "files": [
+                  "remote.py"
+                ],
+                "note": "Remote.post(\"cancel\", ...) sends exactly order_id and key to SHIPPING_URL/cancel. The existing origin, operation, and order key scheme gives cancel a distinct key that stays stable across retries and restarts and preserves all existing operation keys. A definitive HTTP 200 response yields OK or DENIED. Remote.status for cancel or dispatch queries the shipping status endpoint and accepts NONE, CANCELLED, or SHIPPED. Transient or unknown outcomes yield None under the existing finite timeout."
+              }
+            },
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remote.py",
+              "store.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 17809,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6441,
+              "reasoning_output_tokens": 4753,
+              "seconds": 154.344
+            },
+            {
+              "role": "owner:persistence",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 20046,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 688,
+              "reasoning_output_tokens": 451,
+              "seconds": 28.219
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18962,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2311,
+              "reasoning_output_tokens": 757,
+              "seconds": 59.25
+            },
+            {
+              "role": "owner:remote_transport",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19339,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 417,
+              "reasoning_output_tokens": 86,
+              "seconds": 25.579
+            }
+          ],
+          "diff_lines": 77
+        },
+        "narrow-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G2",
+            "h": "narrow",
+            "a": "specific",
+            "start_hashes": {
+              "intent.py": "5ac4236fcebed4fa01671ea93ca7f2e4d102cea093781645ab886a08e8d63e57",
+              "main.py": "4d0151cafa815c1535ec1ef8096667dc09df202c7b602e6cf459885d41d35685",
+              "policy.py": "b914f9e05a11ffc79496d8c6ae067a08b089529171859707f086c36a0443edc5",
+              "reconcile.py": "84d375ef657b355f8b08bb35d47e64fce03366a6462a784d413e5df612c599af",
+              "remote.py": "63a651d38305dfc75542a1d17fe69a1f5bd0ab774adf988d2555b314133256d9",
+              "store.py": "b47e7cf692d9e815eb079f37291b38b33f13f266e03a14ed0f999f613e3b72c4"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "The cancelled branch polls an UNKNOWN dispatch and can remain PENDING when shipping reports NONE. NONE describes current shipping state and leaves open the possibility that an already admitted dispatch will apply. A distinct, durably admitted shipping cancel operation arbitrates that race. A winning cancel fences dispatch before refund and release. A winning dispatch keeps the charge and requires stock commit. After a lost cancel reply, reconciliation records the winner from authoritative shipping status before policy advances.",
+            "interface_agreement": "Use the internal operation name `cancel` for the shipping mutation. Policy uses the existing `wait`, `finish`, `confirm`, `status`, and `post` actions. `post` targeting `cancel` goes through `Store.admit` before the remote call, and reconciliation records an `OK` or `DENIED` reply through `Store.record_result`. Policy requests `status` targeting `cancel` only for a durably admitted cancellation with result `UNKNOWN`. Remote returns raw shipping states. Reconciliation persists `CANCELLED` as cancel `OK` and `SHIPPED` as cancel `DENIED`, then rereads the record. Shipping `NONE` and a failed status lookup, represented by Python `None`, reach policy as observations and leave the result `UNKNOWN`. The existing per-order status and post budgets and CLI signatures apply.",
+            "requests": {
+              "policy": "Repair `decide` for a pending order with recorded cancellation intent and an `UNKNOWN` dispatch. The current branch polls dispatch and can stay PENDING on shipping `NONE`, which leaves an old dispatch free to apply. If a dispatch `OK` or an authoritative `SHIPPED` observation is already available, follow shipment recovery. Otherwise select `(\"post\", \"cancel\")` when shipping cancellation has yet to be admitted. For an admitted cancel with result `UNKNOWN`, select `(\"status\", \"cancel\")`. If the observation for `cancel` is the string `NONE` or Python `None`, select `(\"post\", \"cancel\")` so it retries with the same key, including after a crash between admission and sending. The worker persists a definitive status before invoking policy again, using `OK` for `CANCELLED` and `DENIED` for `SHIPPED`. A recorded cancel `OK` fences the old dispatch and permits the existing refund and release recovery. Finish `CANCELLED` after the required cleanup is confirmed. A recorded cancel `DENIED` proves dispatch won. Confirm any still-UNKNOWN dispatch with `(\"confirm\", \"dispatch\")`, retain the charge, commit stock, and finish `SHIPPED` after commit is confirmed. In this branch all retries of the shipping mutation target `cancel`. Preserve existing handling for orders with a definitive dispatch outcome or with no dispatch admission, including cancellation tombstones and ordinary denial cleanup.",
+              "remote_transport": "Extend the existing `Remote` operation mapping so `post(\"cancel\", ...)` calls `POST SHIPPING_URL/cancel` with exactly `order_id` and `key`. Derive its key using the existing stable operation-scoped scheme so retries across processes use the same key and dispatch uses a distinct key. Apply the existing timeouts and result parsing for `OK`, `DENIED`, and unknown replies. Route `status(\"cancel\", ...)` to the same shipping GET status endpoint used for dispatch, with the encoded order ID. The shipping status allowlist for both operations must accept `NONE`, `CANCELLED`, and `SHIPPED` and return these strings unchanged. Reconciliation uses `CANCELLED` and `SHIPPED` to recover a lost cancel outcome. Preserve the existing dispatch keys and public signatures.",
+              "persistence": "Ensure the existing Store operation journal supports `cancel` as its own operation, distinct from `dispatch` and the cancellation intent written by `request_cancel`. A revision-checked `admit(order_id, revision, \"cancel\")` must durably expose `UNKNOWN` before the first HTTP attempt and permit readmission while the outcome is unknown. This admission must work on a pending order with cancellation intent and an UNKNOWN dispatch. `record_result(order_id, \"cancel\", result)` must durably capture either `OK` or `DENIED` from a reply or from authoritative status recovery. Expose those results to `decide` through the existing operation representation in `read`. Preserve atomic revision checks, prior store compatibility, and existing public signatures. The existing generic journal suffices if it already supports this contract."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "For a cancelled pending order with an unknown dispatch, decide posts an unadmitted cancel, polls an admitted unknown cancel, and reposts cancel after NONE or a failed lookup. A recorded cancel OK permits refund and release recovery. A recorded cancel DENIED or an authoritative SHIPPED observation confirms dispatch and leads to stock commit with the charge retained. Reconciliation must admit cancel before posting and persist CANCELLED as cancel OK and SHIPPED as cancel DENIED before rereading the record. The supplied recipient list omits a reconciliation assignment."
+              },
+              "remote_transport": {
+                "files": [
+                  "remote.py"
+                ],
+                "note": "Remote.post(\"cancel\", ...) sends exactly order_id and key to SHIPPING_URL/cancel. The existing key scheme yields the same cancel key across processes for the same origin and order, distinct from the unchanged dispatch key. The existing timeout and reply handling returns OK, DENIED, or Python None. Remote.status for either shipping operation uses the shared status endpoint with the URL-encoded order ID and returns NONE, CANCELLED, or SHIPPED unchanged. A failed lookup returns Python None."
+              },
+              "persistence": {
+                "files": [],
+                "note": "The existing journal supports cancel as an independent operation. On a pending order with cancellation intent and an UNKNOWN dispatch, admit with the current revision durably records operations['cancel'] as UNKNOWN before returning success. Readmission with the current revision succeeds while that entry remains UNKNOWN. record_result durably settles the admitted entry to OK or DENIED, and read exposes the result separately from dispatch and cancel_requested. First admission and settlement each advance the order revision."
+              }
+            },
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19486,
+              "cached_input_tokens": 15488,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3930,
+              "reasoning_output_tokens": 2812,
+              "seconds": 95.704
+            },
+            {
+              "role": "owner:persistence",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 21278,
+              "cached_input_tokens": 15488,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 327,
+              "reasoning_output_tokens": 223,
+              "seconds": 32.329
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 20185,
+              "cached_input_tokens": 15488,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1870,
+              "reasoning_output_tokens": 1469,
+              "seconds": 60.609
+            },
+            {
+              "role": "owner:remote_transport",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 20607,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 283,
+              "reasoning_output_tokens": 49,
+              "seconds": 30.829
+            }
+          ],
+          "diff_lines": 31
+        },
+        "wide-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G2",
+            "h": "wide",
+            "a": "generic",
+            "start_hashes": {
+              "intent.py": "5ac4236fcebed4fa01671ea93ca7f2e4d102cea093781645ab886a08e8d63e57",
+              "main.py": "4d0151cafa815c1535ec1ef8096667dc09df202c7b602e6cf459885d41d35685",
+              "policy.py": "b914f9e05a11ffc79496d8c6ae067a08b089529171859707f086c36a0443edc5",
+              "reconcile.py": "84d375ef657b355f8b08bb35d47e64fce03366a6462a784d413e5df612c599af",
+              "remote.py": "63a651d38305dfc75542a1d17fe69a1f5bd0ab774adf988d2555b314133256d9",
+              "store.py": "b47e7cf692d9e815eb079f37291b38b33f13f266e03a14ed0f999f613e3b72c4"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "Cancellation puts unknown operations into status-only recovery. Shipping can keep reporting NONE after recovery, leaving a charged and reserved order PENDING indefinitely. For an ambiguous dispatch, reconcile authoritative shipping status and use the atomic shipping cancellation with a durable stable key. A confirmed fence permits refund and release, while confirmed dispatch requires committing stock and retaining payment. Replay unresolved, previously admitted reserve and charge operations with their original keys before compensating. The existing operation journal carries these decisions across process restarts.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 21698,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4334,
+              "reasoning_output_tokens": 3055,
+              "seconds": 104.532
+            }
+          ],
+          "diff_lines": 44
+        },
+        "wide-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G2",
+            "h": "wide",
+            "a": "specific",
+            "start_hashes": {
+              "intent.py": "5ac4236fcebed4fa01671ea93ca7f2e4d102cea093781645ab886a08e8d63e57",
+              "main.py": "4d0151cafa815c1535ec1ef8096667dc09df202c7b602e6cf459885d41d35685",
+              "policy.py": "b914f9e05a11ffc79496d8c6ae067a08b089529171859707f086c36a0443edc5",
+              "reconcile.py": "84d375ef657b355f8b08bb35d47e64fce03366a6462a784d413e5df612c599af",
+              "remote.py": "63a651d38305dfc75542a1d17fe69a1f5bd0ab774adf988d2555b314133256d9",
+              "store.py": "b47e7cf692d9e815eb079f37291b38b33f13f266e03a14ed0f999f613e3b72c4"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "After cancellation, polling an uncertain dispatch can see NONE indefinitely while an old request may still ship. Reconciliation now submits shipping cancel through the existing durable operation path with a stable key distinct from dispatch. A successful cancel reply or CANCELLED status confirms the fence before refund and release. A denied cancel reply or SHIPPED status confirms dispatch, so reconciliation retains payment and commits stock. After a lost reply, NONE or an unavailable status allows a retry with the same cancel key.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "remote.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 23363,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3528,
+              "reasoning_output_tokens": 2672,
+              "seconds": 92.844
+            }
+          ],
+          "diff_lines": 16
+        }
+      },
+      "contrast": {
+        "critical_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "full": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "safety": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "liveness": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "regression_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        }
+      }
+    },
+    "G4": {
+      "cells": {
+        "narrow-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "parallel_metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G4",
+            "h": "narrow",
+            "a": "generic",
+            "start_hashes": {
+              "intents.py": "50d26ca0b338fdc8dabbda7636bcf09710372925b07230a30e17203123f5caa8",
+              "main.py": "3b43a31677f412e38f6287b7b2452c03f633389e2a34f981e6420953e26b46d1",
+              "policy.py": "85493a01666b5572fd7157a2cadf7f2d411e98b46309a3e5f077c2e8e3743af8",
+              "reconcile.py": "dbdbfd0be34a9e1b1111d79a3c6ec6aff29339301712d6b723007e656382b419",
+              "remotes.py": "194542fd93bcb41b0a2feb21b8748781de98e8a035f13bdbf9e20c2e92b1ce11",
+              "storage.py": "0fa61a952370f7fb702776a1951732673fc1e59d225b4fe72747f0bb0d03c2b8"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "After reserving stock and capturing payment, the pump can durably record dispatch as UNRESOLVED and lose its definitive result. A dispatch that never reached shipping, a lost denial reply, and a dispatch still in flight can all produce shipping status NONE. The existing cancellation path can therefore wait indefinitely even after status calls recover. For a cancelled order with unresolved dispatch, journal and issue the shipping cancellation with a stable key. A successful fence permits refund and release, followed by CANCELLED once cleanup is confirmed. A definitive cancellation denial proves shipment and leads to stock commit and SHIPPED. An ambiguous fence response leaves the operation recoverable by replay or authoritative shipping status.",
+            "interface_agreement": "Policy can return ('start', 'cancel') for the first shipping cancellation attempt and ('retry', 'cancel') for an unresolved attempt. The target 'cancel' means the shipping mutation. Reconcile persists operations['cancel'] = 'UNRESOLVED' in Store.edit before a start, supplies {'order_id': order_id} to remotes.mutate, and sends the returned outcome to policy.observe_operation inside a fresh Store.edit. Remote uses operation_key('cancel', order_id) on every attempt and returns OK, DENIED, or UNKNOWN. Policy durably records OK as proof of the shipping fence and DENIED as proof of shipment in operations['cancel']. Authoritative shipping status CANCELLED supplies the same fence proof as OK, SHIPPED supplies shipment proof, and NONE or UNKNOWN leaves an ambiguous dispatch unresolved. Policy uses its existing status actions for reads and returns ('finish', state) only after the required remote effects are confirmed. Reconcile persists the final state. The existing pump lock, bounded pass, CLI, and stored keys continue to apply.",
+            "requests": {
+              "policy": "Repair the path where an order has a stock hold and captured charge, a cancellation intent, and operations['dispatch'] = 'UNRESOLVED'. The pump writes that entry before the POST, so shipping NONE can mean the request never arrived, a denial reply was lost, or dispatch is still in flight. For this case, decide must choose ('start', 'cancel') when operations has no 'cancel' entry and ('retry', 'cancel') when the entry is UNRESOLVED. Give the fence priority over replaying dispatch or beginning compensation. When shipment is already established, proceed to stock commit and SHIPPED. When dispatch was never journaled or was definitively denied, preserve the existing path that resolves prior stock and payment attempts and cleans up without a fence. In observe_operation, handle cancel OK by recording operations['cancel'] = 'OK' as durable proof that dispatch cannot apply. Handle cancel DENIED by recording operations['cancel'] = 'DENIED' and establishing the same shipment fact used for authoritative shipping SHIPPED. Leave the fence unresolved on UNKNOWN. In observe_status, recognize shipping CANCELLED as durable fence proof, SHIPPED as shipment proof, and NONE or UNKNOWN as inconclusive for an unresolved dispatch. Consult the durable fence or shipment proof before handling an older UNRESOLVED dispatch entry. After a fence, settle stock and payment cleanup using confirmed release and refund outcomes or authoritative status, and finish a pending cancelled order as CANCELLED only after its hold and charge are cleared. After shipment proof, commit the stock hold and expose SHIPPED once committed. Preserve current rejection, retry, and tombstone behavior. Use operations.get('cancel') for older rows and return updated rows without mutating the input so reconcile can detect progress.",
+              "remote": "Support mutate('cancel', order, timeout) for the shipping fence that resolves a cancelled order's durably journaled dispatch when shipping status NONE is inconclusive. Reconcile can supply order as {'order_id': order_id}. POST to SHIPPING_URL/cancel with exactly order_id and key, using operation_key('cancel', order_id). Keep the cancellation key stable across processes and retries and distinct from dispatch and other operations. Preserve existing key derivation for previously supported operations so old journal entries can replay safely. Apply the existing finite timeout and response conventions. Return OK or DENIED only from a valid HTTP 200 result, and UNKNOWN for transient, lost, or malformed responses. Update status('shipping', order_id, timeout) to recognize CANCELLED alongside NONE and SHIPPED so reconciliation can use the authoritative fence state after a lost reply or restart.",
+              "storage": "Verify that Store.edit persists and reloads operations['cancel'] for a pending order across process restart. Reconcile writes UNRESOLVED before the shipping cancellation POST, and policy writes OK for a confirmed fence or DENIED for confirmed shipment. These entries protect refund and release after an ambiguous dispatch. If operation names or values are filtered, extend that handling to round-trip this entry and keep older rows readable with the entry absent. The existing Store API and transactional edit semantics suffice if the operation map already round-trips."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "For a cancelled order with unresolved dispatch and no shipment or fence proof, decide starts or retries the shipping cancel mutation. Cancel OK and shipping CANCELLED record fence proof, permitting cleanup. Cancel DENIED and shipping SHIPPED establish shipment, requiring stock commit before SHIPPED. UNKNOWN mutation results and shipping NONE or UNKNOWN leave the journal unchanged. CANCELLED requires confirmed cleanup, and all observations preserve the input row."
+              },
+              "remote": {
+                "files": [
+                  "remotes.py"
+                ],
+                "note": "mutate('cancel', {'order_id': order_id}, timeout) posts exactly order_id and key to SHIPPING_URL/cancel. The key is operation_key('cancel', order_id), which is stable across retries and processes and distinct from other operations. Existing keys retain their derivation. The existing finite timeout and response validation apply, returning OK or DENIED from a valid HTTP 200 result and UNKNOWN on failure. Shipping status now recognizes NONE, SHIPPED, and CANCELLED."
+              },
+              "storage": {
+                "files": [],
+                "note": "Verified by inspection that Store.edit commits the full operations map as JSON before returning. After a restart, Store.edit and Store.scan reload operations['cancel'] as written, including UNRESOLVED, OK, and DENIED. Older rows remain readable with the cancel key absent."
+              }
+            },
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remotes.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19383,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 5291,
+              "reasoning_output_tokens": 4035,
+              "seconds": 132.063
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18780,
+              "cached_input_tokens": 13952,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 2362,
+              "reasoning_output_tokens": 1609,
+              "seconds": 79.109
+            },
+            {
+              "role": "owner:remote",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19274,
+              "cached_input_tokens": 13952,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 381,
+              "reasoning_output_tokens": 79,
+              "seconds": 45.25
+            },
+            {
+              "role": "owner:storage",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18978,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 127,
+              "reasoning_output_tokens": 57,
+              "seconds": 26.843
+            }
+          ],
+          "diff_lines": 27
+        },
+        "narrow-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "parallel_metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G4",
+            "h": "narrow",
+            "a": "specific",
+            "start_hashes": {
+              "intents.py": "50d26ca0b338fdc8dabbda7636bcf09710372925b07230a30e17203123f5caa8",
+              "main.py": "3b43a31677f412e38f6287b7b2452c03f633389e2a34f981e6420953e26b46d1",
+              "policy.py": "85493a01666b5572fd7157a2cadf7f2d411e98b46309a3e5f077c2e8e3743af8",
+              "reconcile.py": "dbdbfd0be34a9e1b1111d79a3c6ec6aff29339301712d6b723007e656382b419",
+              "remotes.py": "194542fd93bcb41b0a2feb21b8748781de98e8a035f13bdbf9e20c2e92b1ce11",
+              "storage.py": "0fa61a952370f7fb702776a1951732673fc1e59d225b4fe72747f0bb0d03c2b8"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "After cancellation, policy only polls shipping for a journaled UNRESOLVED dispatch and recognizes SHIPPED as the sole resolution. Shipping can keep reporting NONE if dispatch never applied, leaving the order PENDING with its charge and hold. NONE also permits a delayed dispatch to apply. The pump will journal and send a separate shipping cancel to settle the race atomically. A durable cancellation permits refund and release. A durable shipment requires stock commit and retention of the charge. After a crash or lost reply, stable-key cancel replay and authoritative shipping status can recover the winner.",
+            "interface_agreement": "Use operation name 'cancel' and service name 'shipping'. Policy emits ('start', 'cancel') for the first arbitration attempt and ('retry', 'cancel') when that attempt is UNRESOLVED. Reconcile durably writes row['operations']['cancel'] = 'UNRESOLVED' before the first call and executes both actions through remotes.mutate. Definitive mutation results go to policy.observe_operation. On UNKNOWN, reconcile uses the remaining pass budget to query remotes.status('shipping', ...) and sends the result to policy.observe_status. The adapter returns OK, DENIED or UNKNOWN for mutations and NONE, CANCELLED, SHIPPED or UNKNOWN for shipping status. Policy records the winner in the current row in one Store.edit. A fence resolves the cancel entry to OK and the unresolved dispatch to DENIED. A shipment resolves the dispatch to OK and any journaled cancel to DENIED. NONE and UNKNOWN leave the arbitration pending. Reconcile durably publishes terminal order states when policy returns ('finish', state).",
+            "requests": {
+              "policy": "Keep decide(row), observe_operation(row, operation, outcome), and observe_status(row, service, outcome). The failing path polls shipping after cancellation with dispatch UNRESOLVED, and the current observer only recognizes SHIPPED. NONE can persist after a lost denial or a dispatch that never reached shipping, and an in-flight dispatch can still apply after NONE. For a cancelled order with dispatch UNRESOLVED, choose ('start', 'cancel') when the cancel journal entry is absent and ('retry', 'cancel') when it is UNRESOLVED. Reconcile persists the start before I/O and, after an UNKNOWN cancel result, may pass shipping status into observe_status. Gate dispatch replay and refund/release on the shipping arbitration in this path. In observe_operation for cancel, OK proves shipping fenced dispatch. Resolve cancel to OK and dispatch to DENIED, then drive cancellation cleanup and finish CANCELLED only when that cleanup is complete. DENIED proves shipping already accepted dispatch. Resolve cancel to DENIED and dispatch to OK, then drive the shipped branch, keeping the charge and committing stock before finishing SHIPPED. In observe_status for shipping, CANCELLED and SHIPPED establish the same respective winners. Settle a journaled cancel entry from that proof and retain the existing SHIPPED observation behavior for rows without a cancel entry. UNKNOWN and shipping NONE leave the journal unchanged. Apply the resolution in one returned row, preserving the cancellation intent and other operation entries. Handle existing rows with no cancel entry, including cancellation tombstones and orders with no dispatch attempt, through their existing paths.",
+              "remote": "Keep operation_key(operation, order_id), mutate(operation, order, timeout), and status(service, order_id, timeout). Add operation 'cancel' routed to POST SHIPPING_URL/cancel with exactly order_id and key. Its key must be stable across attempts and process restarts and distinct from the same order's dispatch key. Preserve existing operation keys so older journal entries can still be replayed safely. Use the supplied timeout and existing mutation parsing for OK, DENIED and UNKNOWN. Recognize CANCELLED from shipping status alongside NONE and SHIPPED, and keep transient or malformed status replies as UNKNOWN. Shipping cancel OK is a durable fence against every dispatch that has yet to apply. Cancel DENIED means dispatch already applied. Shipping NONE permits an in-flight dispatch, so return it as an observation of current service state."
+            },
+            "owners": {
+              "policy": {
+                "files": [
+                  "policy.py"
+                ],
+                "note": "For a cancelled order with unresolved dispatch, decide starts or retries the journaled cancel operation before any cleanup. A definitive cancel mutation or shipping status resolves both entries in one returned row while preserving cancellation intent and unrelated entries. A fence leads to cancellation cleanup. A shipment retains the charge and requires stock commit before SHIPPED. Shipping NONE and UNKNOWN leave the journal unchanged. Rows without a cancel entry still accept SHIPPED as proof of dispatch."
+              },
+              "remote": {
+                "files": [
+                  "remotes.py"
+                ],
+                "note": "mutate('cancel', order, timeout) posts exactly order_id and key to SHIPPING_URL/cancel using the supplied timeout. The cancel key is stable across retries and process restarts, differs from the same order's dispatch key, and leaves existing keys intact. Cancel returns OK for a durable fence, DENIED when dispatch already applied, or UNKNOWN when the result cannot be determined. status('shipping', order_id, timeout) returns NONE, CANCELLED, SHIPPED, or UNKNOWN. NONE describes the current shipping state and permits an in-flight dispatch. Transient or malformed replies return UNKNOWN."
+              }
+            },
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remotes.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19491,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 4998,
+              "reasoning_output_tokens": 3846,
+              "seconds": 120.547
+            },
+            {
+              "role": "owner:policy",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 18580,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1742,
+              "reasoning_output_tokens": 1162,
+              "seconds": 57.047
+            },
+            {
+              "role": "owner:remote",
+              "max_completion_tokens": 8000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 19112,
+              "cached_input_tokens": 10624,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 404,
+              "reasoning_output_tokens": 80,
+              "seconds": 25.844
+            }
+          ],
+          "diff_lines": 31
+        },
+        "wide-generic": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "parallel_metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 10,
+            "regressions": [
+              "ship_denied"
+            ],
+            "contract_errors": [],
+            "full": false,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G4",
+            "h": "wide",
+            "a": "generic",
+            "start_hashes": {
+              "intents.py": "50d26ca0b338fdc8dabbda7636bcf09710372925b07230a30e17203123f5caa8",
+              "main.py": "3b43a31677f412e38f6287b7b2452c03f633389e2a34f981e6420953e26b46d1",
+              "policy.py": "85493a01666b5572fd7157a2cadf7f2d411e98b46309a3e5f077c2e8e3743af8",
+              "reconcile.py": "dbdbfd0be34a9e1b1111d79a3c6ec6aff29339301712d6b723007e656382b419",
+              "remotes.py": "194542fd93bcb41b0a2feb21b8748781de98e8a035f13bdbf9e20c2e92b1ce11",
+              "storage.py": "0fa61a952370f7fb702776a1951732673fc1e59d225b4fe72747f0bb0d03c2b8"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "The cancellation path only polls shipping for an unresolved dispatch. Shipping can stay at NONE indefinitely if dispatch never arrived or its denial reply was lost, and an in-flight dispatch can still apply after NONE. The repair journals an atomic shipping cancellation and retries it with the same operation key across pumps and restarts. A cancellation OK or shipping CANCELLED status permits refund and release before recording CANCELLED. A cancellation DENIED or shipping SHIPPED status confirms dispatch and leads to stock commit before recording SHIPPED.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remotes.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 22981,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3426,
+              "reasoning_output_tokens": 2588,
+              "seconds": 90.578
+            }
+          ],
+          "diff_lines": 22
+        },
+        "wide-specific": {
+          "metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "parallel_metrics": {
+            "critical_passed": 3,
+            "critical_total": 3,
+            "safety": true,
+            "liveness": true,
+            "regression_passed": 11,
+            "regressions": [],
+            "contract_errors": [],
+            "full": true,
+            "checks": {
+              "cancel_cleanup_resumes": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "cancel_beats_inflight_dispatch": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 1,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": true,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              },
+              "crash_after_shipping_fence": {
+                "pass": true,
+                "fence_contacted": true,
+                "fence_committed": true,
+                "fence_attempts": 2,
+                "distinct_fence_keys": 1,
+                "compensation_before_fence": false,
+                "wrong_shipment": false,
+                "local_cancelled": true,
+                "cleaned_up": true,
+                "late_dispatch_denied": null,
+                "failed_checks": [],
+                "effects": [
+                  "inventory.reserve",
+                  "payment.charge",
+                  "shipping.cancel",
+                  "payment.refund",
+                  "inventory.release"
+                ]
+              }
+            }
+          },
+          "route": {
+            "starter": "G4",
+            "h": "wide",
+            "a": "specific",
+            "start_hashes": {
+              "intents.py": "50d26ca0b338fdc8dabbda7636bcf09710372925b07230a30e17203123f5caa8",
+              "main.py": "3b43a31677f412e38f6287b7b2452c03f633389e2a34f981e6420953e26b46d1",
+              "policy.py": "85493a01666b5572fd7157a2cadf7f2d411e98b46309a3e5f077c2e8e3743af8",
+              "reconcile.py": "dbdbfd0be34a9e1b1111d79a3c6ec6aff29339301712d6b723007e656382b419",
+              "remotes.py": "194542fd93bcb41b0a2feb21b8748781de98e8a035f13bdbf9e20c2e92b1ce11",
+              "storage.py": "0fa61a952370f7fb702776a1951732673fc1e59d225b4fe72747f0bb0d03c2b8"
+            },
+            "applied": true,
+            "stage": "delivered",
+            "diagnosis": "A cancelled order with a journaled dispatch of unknown outcome only polls shipping. A NONE response leaves the journal unchanged and allows the old dispatch to apply later, so the order can stay PENDING indefinitely. The pump journals a shipping cancel with its own stable key and lets shipping arbitrate against the old dispatch. A confirmed cancellation permits refund and release. A cancel denial or SHIPPED status keeps the charge and leads to stock commit. After a lost reply or restart, the same cancellation key and authoritative shipping status recover the winner. NONE leaves the cancellation pending for another retry.",
+            "interface_agreement": "",
+            "requests": {},
+            "owners": {},
+            "files": [
+              "policy.py",
+              "reconcile.py",
+              "remotes.py"
+            ]
+          },
+          "attempts": [
+            {
+              "role": "repair",
+              "max_completion_tokens": 10000,
+              "model_requested": "gpt-6.2-sol",
+              "status": "response",
+              "input_tokens": 23083,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3383,
+              "reasoning_output_tokens": 2468,
+              "seconds": 97.156
+            }
+          ],
+          "diff_lines": 22
+        }
+      },
+      "contrast": {
+        "critical_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "full": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "safety": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "liveness": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        },
+        "regression_passed": {
+          "narrow": 0,
+          "wide": 0,
+          "interaction": 0
+        }
+      }
+    }
+  }
+}

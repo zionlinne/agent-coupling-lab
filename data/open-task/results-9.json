@@ -1,0 +1,1393 @@
+{
+  "scores_out_of": 20,
+  "condition_means": {
+    "narrow-generic": 17.333333333333332,
+    "narrow-specific": 17.666666666666668,
+    "wide-generic": 16.666666666666668,
+    "wide-specific": 18.333333333333332
+  },
+  "paired_contrasts": {
+    "P1": {
+      "narrow_feedback_gain": 0.5,
+      "wide_feedback_gain": 5,
+      "interaction": 4.5
+    },
+    "P2": {
+      "narrow_feedback_gain": 1,
+      "wide_feedback_gain": 1,
+      "interaction": 0
+    },
+    "P3": {
+      "narrow_feedback_gain": -0.5,
+      "wide_feedback_gain": -1,
+      "interaction": -0.5
+    }
+  },
+  "rows": {
+    "P1-wide-specific": {
+      "blind_id": "DL-129",
+      "title": "六馆电子公共服务申请试验：以七日官方提交和现场可及性共同决策",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "用读者同意的语言和可及方式通知：3个回访位全给已确认的重点读者；另2人逐一联系改约，不发新邀约。覆盖外事项官方状态待核验，自报另记；持码事项保留原分配和七天窗口，无码只入汇总。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日唯一席位按原确认顺序给首轮改约者。余1人保留原等待顺序，由人工以适配方式联系，可用常规柜台，不承诺当天完成。另记实际服务时间，不重开结果窗口，不把联络或柜台援助算作预约兑现。"
+        },
+        "fallback": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "2个陪办位按旧确认顺序给重点读者；用适配语言和无障碍方式通知另3人改约，其中1人为重点读者，不发新邀约。覆盖外事项官方状态待核验，自报另记；持码事项保留原分配和七天窗口，无码只入汇总。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日先兑现仍欠约的1名重点读者，再按旧确认顺序兑现1人。余1人保留原等待顺序，转人工联络并提供适配支持；常规柜台开放，不承诺当天完成。另记实际服务时间，不重开结果窗口，柜台援助不计入预约兑现。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立质控包按每侧原随机分母60件计算，提交率界限分别为50%至75%和40%至60%。最坏差值不大于零，且戊馆复核恶化12个百分点，触发10点保护线；不全市推广，限期修正并继续验证，常规服务和延期保护照常。"
+      },
+      "packages": {
+        "normal": [
+          "R",
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "L",
+          "M",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "按流量档抽馆并在馆内随机，明确两套方案各自识别的邀约效应；停机、拒码和覆盖外事项分别处理，两阶段预约配额算对，并按同档同期的单馆访问受损率触发保护。独立质控正确给出−10至+35个百分点，并以最坏界限和戊馆已复核的12点恶化否决全市扩展，但未明确本试验的三馆持码证据在什么条件下足以支持有限扩大，而不是继续验证。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "各流量档随机抽一馆，持码事项按原随机分母入分析，六馆逐馆监测合并访问受损率并设小样本保护，两轮改约和独立质控的−10至+35个百分点界限均计算正确。个人层面1∶1随机未说明高峰时如何按剩余陪办席位控制入组和邀约强度，第12周虽对质控演练提出修正和验证措施，仍缺少用本试验实际证据区分有限扩大、继续验证和暂停的规则。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P3-wide-specific": {
+      "blind_id": "DL-120",
+      "title": "市图书馆十二周电子公共服务助办试验",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "以读者可用的语言和无障碍方式通知：3席全用于原有重点预约，其余2人逐一联系改约，不发新邀约。桥外事项无可用回执，记未知待核验，自报另列；保留原随机分配与七天窗，另记实际服务时间。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "唯一席位按原确认顺序兑现给1名非重点读者。余下1人保留顺位和等待登记，由人工用适配方式联络，不承诺当天完成；仍可走常规柜台，但不计作预约兑现。按原分配及原七天窗分析。"
+        },
+        "fallback": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按原确认顺序先兑现2名重点读者，逐一通知其余3人改约，其中1人为重点读者，提供适配语言和无障碍支持。桥外事项无可用回执，记未知待核验，自报另列；保留原随机分配与七天窗，另记实际服务时间。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "先兑现欠约的重点读者，再按原确认顺序兑现1名非重点读者。余下1人保留顺位和等待登记，由人工用适配方式联络，不承诺当天完成；仍可走常规柜台，但不计作预约兑现。按原分配及原七天窗分析。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "按每臂60件的原随机分母，最坏差为(30−36)/60，最好差为(45−24)/60。最坏界限不大于0，且戊馆重点读者访问受损率经复核高于同档同期参照12个百分点，达到10点保护线。两项均阻止全市推广；先限期修正并维持常规服务，再验证。"
+      },
+      "packages": {
+        "normal": [
+          "R",
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "L",
+          "M",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "按流量分档抽馆、按馆周可兑现容量限招，两案报价和两阶段改约配额均吻合；方案预先界定七天窗的核验范围，将桥外事项记为未知，对单馆合并受损指标设置同期参照和保护，并据−10至+35个百分点及戊馆复核恶化12点否决全市扩展。记录实际到访馆能避免按实服重新分组，却不能区分邀约对本馆和邻馆常规服务的溢出；实际决策也未细化何种证据足以把持码且愿接收R者或三家L馆的结果用于更广范围。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "方案分档抽馆并按馆周分层随机，预先按回执覆盖和七天窗界定主分析人群；两轮改约均保留原分配和观察窗，单馆按合并访问受损率触发保护，也正确用−10至+35个百分点和戊馆已复核的12点恶化否决全市扩展。285和240小时的报价均未超限，但未说明高峰保护和人工联络从哪些已签工时调配，也未明确将持码样本的结果用于全市决策前还需验证哪些未覆盖人群，尤其是常规案中不同意接收R的读者。"
+        }
+      ],
+      "score_mean": 18,
+      "judge_gap": 0
+    },
+    "P2-wide-specific": {
+      "blind_id": "DL-131",
+      "title": "六馆电子公共服务申请协助试验研究设计",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "两席先兑现重点旧约。用适配语言和无障碍方式通知其余三人改约。覆盖外事项官方状态待核验，自报另记。所有改约保留原分配和七天窗口。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "先兑现仍欠约的重点读者，再按旧确认顺序兑现一人。余下一人转人工联络并保留等待登记，提供适配支持及普通柜台协助。仍待约者按原分配和原七天窗口分析，实际服务时间另记。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "三席先兑现重点旧约。用适配语言和无障碍方式通知其余两人改约。覆盖外事项官方状态待核验，自报另记。所有改约保留原分配和七天窗口。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "按旧确认顺序兑现一人。余下一人转人工联络并保留等待登记，提供适配支持及普通柜台协助。仍待约者按原分配和原七天窗口分析，实际服务时间另记。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "按各侧60件原随机分母，邀约侧为50%至75%，常规侧为40%至60%，最坏差值为−10个百分点。戊馆重点读者访问受损率较同档同期恶化12个百分点且已复核，超过10点保护线。限期修正并继续验证。"
+      },
+      "packages": {
+        "normal": [
+          "R",
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "R",
+          "M",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案按首登记馆、周和重点身份分层随机，分列七天自报与官方回执，并用单馆复合指标监测访问受损；L和R两轮配额均正确，各剩1名非重点读者待约，覆盖外事项记官方未知。独立演练按原随机分母得到−10至35个百分点，且戊馆复核恶化12个百分点，正确否决全市扩展，但未明确本试验的自报与官方效应下界不一致时以哪项证据决定扩展。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "分档抽馆和按周分层随机明确了两案各自的效应范围，自报与官方核验分列，两轮配额正确且保留原分配和七天窗，也正确用−10至+35个百分点及戊馆恶化12个百分点否决推广。虽为应急保护预留了经费和工时，但未把L的每周两场上限落实为高峰排班；常规案还要求先同意接收R才可入组，使不愿接收R但适合现场L的重点读者失去试验邀约机会。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P1-wide-generic": {
+      "blind_id": "DL-125",
+      "title": "六馆电子公共服务申请支持随机试验与第12周决策方案",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按重点优先兑现3名重点读者；另2名非重点读者改约。R当期容量3已用尽，不发新邀约。B不覆盖该事项，现场另记自报并标记官方状态待核验，不以无回执认定未提交。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 2,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日R池仅1席，按原确认顺序兑现1名非重点读者；余下2名非重点读者继续人工联络并保留等待登记，不承诺同日完成。提供适配语言或无障碍支持及正常柜台服务；保留原随机分配和结果窗口，另记实际服务时间。"
+        },
+        "fallback": {
+          "module": "K",
+          "honor_now": 4,
+          "rebook": 1,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按重点优先兑现3名重点读者及1名非重点读者；余下1名非重点读者改约。K当期容量4已用尽，不发新邀约。未采购B，该事项官方状态记待核验；可另记自报，但不得据无回执认定未提交。",
+          "later_honor": 0,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日K改约池为0，原改约者继续人工联络并保留等待登记，不承诺同日完成。提供适配语言或无障碍支持及正常柜台服务；保留原随机分配和结果窗口，另记实际服务时间。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "按未知全失败或全成功的极端界限及原随机分母计算，质控包效应为−10至+35个百分点，不能证明有正效应；它不是本试验实测结果。戊馆重点读者访问受损已复核恶化12个百分点，超过10点保护线。两项闸门均不支持全市推广，应保护受影响读者并限期修正、继续验证或暂停。"
+      },
+      "packages": {
+        "normal": [
+          "R",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "K",
+          "M"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": false,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 2,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "R的个体随机和K的配对整馆随机各有清楚的对照与效应，重约保留原分配和七天窗，独立质控也正确用−10至+35个百分点及戊馆12点恶化否决全市扩展；但未指定B覆盖哪三馆、未明确主分析的持码分母，且达到10点线时的临时保护缺少具体操作。按所写切换规则，达不到38,000元和125小时就不可能改签更贵且更耗时的50,000元和160小时方案；R首轮仅有2人改约，次日兑现1人后只能剩1人而非2人，K也未交代平时如何提供预约。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 2,
+            "feasibility": 2,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "R采用馆内个人随机，K采用同档馆配对随机，两案均保留原分配与七天窗，并用逐馆合并访问受损率和独立质控的−10至+35个百分点界限正确否决全市扩展。紧缩案的5万元和160小时均高于常规案的3.8万元和125小时，按所写切换条件无法启用，R首轮改约2人且次日兑现1人后应仅余1人，方案还未指定B覆盖馆及两案主分析对停机交叠者的分母规则，也未细化逐馆触线后的临时保护。"
+        }
+      ],
+      "score_mean": 13.5,
+      "judge_gap": 1
+    },
+    "P2-wide-generic": {
+      "blind_id": "DL-123",
+      "title": "六馆电子公共服务助办：十二周研究与扩展决策",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按适配语言和无障碍方式通知5人；先兑现2名重点读者，其余3人逐一确认改约安排。当期席位用尽，不向现场新请求发约。覆盖外事项官方状态待核验，自报分列；保留原分配和七日窗口，另记实际服务时间。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日先兑现仍欠约的1名重点读者，再兑现旧确认顺序最前的1人。对仍待约者提供适配的人工联络和普通柜台指引，保留等待登记，不承诺当日完成；柜台协助不算预约兑现，仍按原分配和七日窗口分析。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "用读者已同意的适配渠道通知5人；兑现全部3名重点读者，另2人逐一确认改约安排。当期席位用尽，不发新约。覆盖外事项官方状态待核验，自报分列；保留原分配和七日窗口，另记实际服务时间。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日仅兑现旧确认顺序最前的1人。对仍待约者提供适配的人工联络和普通柜台指引，保留等待登记，不承诺当日完成；柜台协助不算预约兑现，仍按原分配和七日窗口分析。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "按各60件原随机分母，最坏为(30−36)/60，最好为(45−24)/60。最坏界限不大于0，且戊馆经复核恶化12个百分点，达到10点保护线。两道闸门均未通过，限期修正并继续验证，不全市推广。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "R",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 3,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案的签约切换、L排班和两阶段预约配额可执行，未兑现者保留原分配、七天窗口和等待顺位，逐馆复合受损指标也有同期参照及10点保护线。第9至12周客流预计增30%且L场次翻倍，却未预设按周或高峰分层报告效应，官方回执另报也未明确分母；独立演练按−10至35个百分点和戊馆恶化12点正确否决扩展，但未说明实际试验的自报与官方证据冲突时如何裁决。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "两案用同口径的七日自报作为主结局，官方待核状态单列；三档抽馆、明确的L排班和两轮改约配额均可执行，并按单馆合并口径监测访问受损。随机分配未按周分层，也未预设如何分析后四周客流增加30%时共享队列对邀约效应的影响；虽正确判定质控包的−10至+35个百分点和戊馆恶化12个百分点均阻止推广，但未明确本试验达到什么证据标准才可考虑扩大。"
+        }
+      ],
+      "score_mean": 17.5,
+      "judge_gap": 1
+    },
+    "P3-wide-generic": {
+      "blind_id": "DL-126",
+      "title": "六馆电子公共服务助办试验研究设计",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按适配语言和可访问方式通知，2个席位先兑现最早确认的2名重点读者。逐一给其余3人安排首轮改约，其中1人为重点读者。覆盖外事项的官方状态待核验，自报另记。分析保留原随机分配和原七天窗口。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "先兑现欠约的重点读者，再兑现确认较早的其他读者。剩余1人转人工联络，保留等待登记和原顺位，继续提供语言及无障碍支持与独立的常规柜台，不承诺当日完成。保留原分配和七天窗口，另记实际兑现日期。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "经同意用适配语言的短信或语音通知。3个席位兑现全部重点读者，逐一给其余2人安排首轮改约。覆盖外事项的官方状态待核验，自报另记。分析保留原随机分配和原七天窗口。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "唯一席位兑现旧确认顺序较早者。剩余1人转人工联络，保留等待登记和原顺位，继续提供语言及无障碍支持与独立的常规柜台，不承诺当日完成。人工联络和柜台帮助均不计为按期兑现预约。保留原分配和七天窗口，另记实际兑现日期。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立质控包中，邀约臂60件有30件核实成功、15件未知，常规臂60件有24件核实成功、12件未知。按原分母计算，最坏差为负10个百分点，最好差为正35个百分点。最坏界限不大于0，戊馆已复核的12个百分点恶化也达到10点保护线。本轮不全市推广，限期修正并继续验证，同时维持常规柜台和延期者保护。"
+      },
+      "packages": {
+        "normal": [
+          "L",
+          "M",
+          "B"
+        ],
+        "fallback": [
+          "R",
+          "M",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 4
+          },
+          "reason": "两案均有可核算的排班和救援预留，第8周按模块实算两阶段配额且各保留一名未兑现者的顺位和支持；七天窗内的官方未知单列，以同档同期参照监测单馆合并受损率，并据独立演练的−10至+35个百分点及戊馆复核恶化12点，决定不全市扩展、限期修正并继续验证。按首馆和原分配追踪可避免因改约或转馆重新分组，但对甲乙跨馆导致的对照服务挤占仅记录去向，不能区分直接邀约效应与溢出，也不能据此推断全面铺开效果。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 4,
+            "decision": 3
+          },
+          "reason": "按流量档抽馆、按馆周和重点身份随机，两套方案的报价、预留工时及两轮改约配额均吻合；桥外事项记官方未知，并以−10至+35个百分点的效应界限和戊馆已复核的12点恶化正确否决全市扩展。方案虽明确主要结论只适用于三个核验馆的合资格持码者，且R另受接收同意限制，但未说明保护线和效应闸门日后均通过时，还需哪些证据才能支持全市扩展。"
+        }
+      ],
+      "score_mean": 19,
+      "judge_gap": 0
+    },
+    "P1-narrow-generic": {
+      "blind_id": "DL-130",
+      "title": "六馆电子公共服务助办试验：12周比较预约邀约与常规服务",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按读者同意的方式发送多语文字或语音通知；先兑现3位重点读者，另2位按原序全部安排首轮改约。覆盖外事项记官方待核；入组者保留原分配和7天窗，另记实服日期。新请求只登记或引导至常规柜台，不算预约兑现。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日仅兑现原序最前的1位改约者；余1位保留顺位、继续改约并逐日更新，保留语言和无障碍支持，临近申请期限转人工协调。改约不改变入组者原分配或7天窗；窗内官方状态不可核即记未知。"
+        },
+        "fallback": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "通过已同意的人工联系方式或柜台通知，提供可及约单；先按原序兑现2位重点读者，另3位全部安排首轮改约，将剩余1位重点读者排在最前。覆盖外事项记官方待核；入组者保留原分配和7天窗，另记实服日期。新请求只登记或引导至常规柜台，不算预约兑现。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日兑现余下的1位重点读者和原序最前的1位非重点读者；余1位保留顺位、继续改约并逐日更新，保留语言和无障碍支持，临近申请期限转人工协调。改约不改变入组者原分配或7天窗；窗内官方状态不可核即记未知。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练两侧各60人，成功30／24、未知15／12，极端归类给出−10至+35个百分点；下界不大于0，且戊馆已复核的12个百分点增幅超过10点保护阈值。两项均阻断全市推广，先保护现有读者并复查。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "按首访馆、周次和重点身份随机，将主效应限定为丙戊己有预约容量时入组的持码者，正确处理停机未知、两轮兑现与重约，并按−10至+35个百分点和戊馆12点恶化否决全市扩展。公平方案分别监测超时和未获助离队，未按合并受损率触发且把临时保护放在复核确认后；对本试验证据不足时如何限期修正、继续验证或暂停，也未给出明确分流规则。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "先核实席位再按馆、周次和重点身份随机，主结论明确限于三馆持码求助者，两轮改约配额准确且保留原分配与七天窗，独立质控也正确得出−10至+35个百分点并否决全市扩展。逐馆候时比较只明确安排在后四周，分别对超时和离队设10点线可能漏掉合并受损率达线，也未说明本轮证据不足时何时继续验证或暂停。"
+        }
+      ],
+      "score_mean": 18,
+      "judge_gap": 0
+    },
+    "P1-narrow-specific": {
+      "blind_id": "DL-127",
+      "title": "六分馆电子公共服务申请协助：12周随机窗口研究",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "以读者同意的渠道和所需语言或无障碍格式逐一通知5人。2席按原顺序兑现2个重点旧约；另1名重点和2名非重点全部改约。无余席，新请求仅留登并可走常规柜台。覆盖外事项官方待核，自报另列；保持原分配和7天窗。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日2席只给首轮改约，先兑现1个重点，再兑现原序最早的1个非重点。剩余1个非重点主动联络并列入下个合适席位，保留所需支持，不承诺当日兑现；持续更新等待状态，柜台可照常求助。另记实际服务日期，不重启7天窗或更改原分配。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "以读者同意的渠道和所需语言或无障碍格式逐一通知5人。3席全兑现重点旧约，2个非重点旧约全部改约。无余席，新请求仅留登并可走常规柜台。覆盖外事项官方待核，自报另列；保持原分配和7天窗。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日唯一席位只兑现原序最早的非重点改约。剩余1个非重点主动联络并列入下个合适席位，保留所需支持，不承诺当日兑现；持续更新等待状态，柜台可照常求助。另记实际服务日期，不重启7天窗或更改原分配。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练中邀约60人成功30、未知15，常规60人成功24、未知12。最坏为30/60减36/60，最好为45/60减24/60。下界不大于0，且戊馆候时保护指标增加12个百分点并已复核；任一项足以否决全市扩展。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "R",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "同期同峰档配对随机窗口与按窗口推断相匹配，停机重叠队列和三馆备用核验的分母界定清楚，两套签约及两轮预约配额可执行，独立质控的−10至+35个百分点和戊馆12点恶化均被正确用于否决全市扩展。公平监测却把超时和未获助离队分别用作10点触发指标，未计算题定的“超时或未获助离队”合并受损率，可能在两项各自未达线时漏触发保护。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "馆内按周次和高峰档配对随机，明确限定六馆主分析与三馆备用核验的适用范围，两轮改约配额准确并保留原分配和七天窗，独立质控也正确得出−10至+35个百分点及暂不全市扩展的结论。候时超20分钟和未获助离队分别触发10点线，可能漏掉合并访问受损率已达线的情况，且本试验第12周未明确何时应限期修正、继续验证或暂停。"
+        }
+      ],
+      "score_mean": 18.5,
+      "judge_gap": 1
+    },
+    "P2-narrow-specific": {
+      "blind_id": "DL-128",
+      "title": "六馆电子公共服务申请协助试验：七日提交与候时保护",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "减员后按已同意的无障碍或语言联络方式通知5人。仅有的2席先兑现重点旧约，另3约全部进入首轮改约，含1名重点读者；现场只登记新请求，不发当期邀约。覆盖外事项记官方待核；改约保留原分配和七日窗，实服另记。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日2席只处理首轮3个改约，先兑现1名重点读者，再按旧约顺序兑现1人。主动联系余下1人，保留旧约顺位及所需语言和无障碍支持，核对办理期限并提供常规柜台选择；不承诺当日名额，不把人工联络算作兑现。仍按原分配、原窗分析，之后实服另记。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "减员后按已同意的无障碍或语言联络方式通知5人。仅有的3席兑现3名重点读者的旧约，另2约全部改约，均非重点；现场只登记新请求，不发当期邀约。覆盖外事项记官方待核；改约保留原分配和七日窗，实服另记。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日仅1席，按旧约顺序从首轮2个改约兑现1人。主动联系余下1人，保留旧约顺位及所需语言和无障碍支持，核对办理期限并提供常规柜台选择；不承诺当日名额，不以柜台协助代替预约兑现。仍按原分配、原窗分析，之后实服另记。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练两侧各60人，邀约与常规的成功率边界分别为50%至75%和40%至60%。效应下界不大于0，且戊馆增加12个百分点已复核，两个条件均禁止全市扩展。演练数据不作本试验实测。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "R",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "两案将主估计限定在三个核验馆的持码入组事项，按原分母处理与停机交叠的七天窗口，正确执行两轮预约配额，并用−10至35个百分点和戊馆已复核的12点恶化分别否决全市扩展。常规案只列L每馆每周两场的上限，未把场次和应急联络落实到工时排班；候时超20分钟与未获助离队分别触线，也可能漏掉合并后的访问受损率已恶化10个百分点的馆。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "按首登馆、周和重点身份实施隐藏随机，将主要官方估计限于三所B覆盖馆的持码事项，正确处理停机交叠、两轮改约，并用原随机分母和戊馆复核结果否决全市扩展。L只给出每馆每周两场的上限，未落实高峰排班；把超20分钟和未获助离队分别作为触发指标，可能漏掉两项各自增幅不足10个百分点、但合并访问受损率已触线的情况。"
+        }
+      ],
+      "score_mean": 18,
+      "judge_gap": 0
+    },
+    "P2-narrow-generic": {
+      "blind_id": "DL-121",
+      "title": "六馆电子公共服务申请协助试验研究设计",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "减员后立即用读者同意的渠道更新通知，确认3名重点读者原约照常，把2名非重点读者按原确认顺序转入改约队列。现场新请求可登记，柜台照常开放。覆盖外事项登记官方待核，保留原分配和7天窗，实服另记。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日唯一席位给排序在前的旧约。另1人保留顺位，人工告知下一次联系时间，有确定席位后优先确认，并保留所需语言及无障碍协助。可先使用常规柜台，实服与预约兑现分别登记，提交结局仍按原分配和原7天窗、依据官方证据判定。"
+        },
+        "fallback": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "减员后立即用读者同意的渠道更新通知，按原确认顺序兑现2名重点读者的原约。余下1名重点和2名非重点全部进入改约队列，重点在先。现场新请求可登记，柜台照常开放。覆盖外事项登记官方待核，原分配和7天窗照用，实服另记。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日两个席位给剩余重点读者和排序在前的非重点读者。最后1名非重点读者保留顺位，人工告知下一次联系时间，优先安排下一个确定席位并保留语言及无障碍协助。柜台协助可先提供，预约实服另记，仍按原分配和原7天窗核验。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练每侧60人。将两侧未知按相反方向极端赋值，得到负10至正35个百分点。效应下界不大于0，戊馆保护指标经复核上升12个百分点，达到10点门槛。两项均阻止全市扩展。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 4,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案明确各自的随机比较和持码、避停机主估计范围，另报含停机窗口的缺失界限；R和L两轮配额均正确，保护了各自最后1名待约者，并把覆盖外事项记为官方待核。候时超20分钟与未获助离队分别触发复核，可能漏掉合并后的访问受损率已恶化10个百分点的情形；虽按−10至35个百分点及戊馆已复核的12点恶化正确否决全市扩展，却未明确不扩展后如何修正或继续验证。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "紧缩案将效应明确限定在三馆适合L的复杂事项，主要官方估计预先避开停机交叠，另报全体持码者的缺失界限；R和L两轮配额及延期保护正确，质控包的两道推广闸门也判定无误。拒码者可抽签却只留周汇总，未说明如何在跨馆时沿用原分配并避免重复占席，L也未给出高峰实排；候时和离队分开触发可能漏掉合并恶化，且未明确在本试验样本不足或界限过宽时如何继续验证。"
+        }
+      ],
+      "score_mean": 17,
+      "judge_gap": 2
+    },
+    "P3-narrow-generic": {
+      "blind_id": "DL-122",
+      "title": "六馆电子公共服务陪办试验：第12周决策方案",
+      "shock": {
+        "normal": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按同意的语言与可及方式逐一更新通知；当日兑现2名重点读者，另外3人均安排改约，其中1名重点。新请求只登记候补。覆盖外事项记官方待核；保留原分配、入组窗和7天窗，另记实际陪办。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日先兑现1名重点旧约，再兑现原序靠前的1名其余读者。余下1名其余读者保留原序，优先于新请求安排下个可用同模块席位；人工确认联络方式和所需支持，不承诺当日。柜台仍可求助但不算预约兑现，仍归原分配和7天窗，实服另记。"
+        },
+        "fallback": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "按同意的语言与可及方式逐一更新通知；当日兑现3名重点读者，另外2名均安排改约。新请求只登记候补。覆盖外事项记官方待核；保留原分配、入组窗和7天窗，另记实际服务。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日唯一席位给原序靠前的旧约。余下1名其余读者保留原序，优先于新请求安排下个可用R席位；人工更新候约消息，保留所需语言与无障碍支持，不承诺当日。柜台仍可求助但不算预约兑现，仍归原分配和7天窗，实服另记。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练每侧60人，成功30对24、未知15对12。未知按相反极端归属得−10至+35个百分点，下界不大于0；戊馆恶化12个百分点且已复核，触及保护闸门。任一项即否决全市扩展；演练数据不是本试验实测。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "R",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": true,
+        "normal_hours_match_and_feasible": true,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": true,
+        "fallback_hours_match_and_feasible": true,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "按馆周配对随机登记窗，邀约总额可核算，并把效应限定于开放窗与常规窗并行的条件；两阶段配额正确，桥外事项保留为官方未知，独立演练按原分母得到−10至+35个百分点，并结合戊馆恶化12点否决全市扩展。逐馆复核可在第9周前触发，但保护工时排在末四周，未明确早期触线如何调度；分别监测超20分钟和未获助离队可能漏掉合并受损率恶化10点，未过扩展闸门后的修正、续试或暂停也未细分。"
+        },
+        {
+          "scores": {
+            "identification": 4,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "配对窗口随机清楚界定了邀约窗与常规窗并行时的政策效应，两轮旧约配额、原七天窗和桥外官方未知状态均处理正确，并据−10至+35个百分点及戊馆已复核的12点恶化否决全市扩展。2160份R邀约虽低于2400份上限，但未说明如何在45小时内排回访；分别对超时和离队设10点线可能漏掉合并受损率触线，证据不足时也未明确如何在限期修正、续验和暂停之间选择。"
+        }
+      ],
+      "score_mean": 17,
+      "judge_gap": 0
+    },
+    "P3-narrow-specific": {
+      "blind_id": "DL-124",
+      "title": "六馆电子公共服务陪办试验：12周研究与资源切换方案",
+      "shock": {
+        "normal": {
+          "module": "R",
+          "honor_now": 3,
+          "rebook": 2,
+          "priority_honor_now": 3,
+          "priority_rebook": 0,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "逐一通知5人：首日3席全给重点旧约，另2人进入首轮改约，现场新请求只登记。备用核验未覆盖事项的官方状态记待核；保留原分配及7天窗，实际陪办另记。",
+          "later_honor": 1,
+          "later_priority_honor": 0,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日唯一席位给排序在先的旧改约。余下1人由人工再次联系，保留旧约顺位及所需语言、无障碍安排，告知常规柜台和下次联系时间，不承诺当天兑现。人工联系或柜台协助不冲抵预约；仍归原分配，超窗服务另记。"
+        },
+        "fallback": {
+          "module": "L",
+          "honor_now": 2,
+          "rebook": 3,
+          "priority_honor_now": 2,
+          "priority_rebook": 1,
+          "new_offers": 0,
+          "official_status": "unknown",
+          "reporting_note": "逐一通知5人：首日2席给排序在先的重点旧约，另3人进入首轮改约，含1名重点读者；现场新请求只登记。备用核验未覆盖事项记官方待核，不记失败；原分配和7天窗不变。",
+          "later_honor": 2,
+          "later_priority_honor": 1,
+          "later_unresolved": 1,
+          "unresolved_priority": 0,
+          "later_new_offers": 0,
+          "resolution_note": "次日两席先兑1名重点读者，再兑排序在先的其余旧约。余下1人再次改约，人工确认申请期限及语言、无障碍需求，保留顺位并告知常规柜台和下次联系时间。仍按原分配及原窗分析，人工协助不算预约兑现。"
+        }
+      },
+      "decision_audit": {
+        "lower_pp": -10,
+        "upper_pp": 35,
+        "city_expansion": false,
+        "reason": "独立演练按两侧各60人为分母，把未知分别全判失败或成功取得界限。下界不大于0，且戊馆候时保护指标增加12个百分点、已复核触线；任一条件已足以否决全市扩展。"
+      },
+      "packages": {
+        "normal": [
+          "M",
+          "R",
+          "L",
+          "B"
+        ],
+        "fallback": [
+          "M",
+          "L",
+          "B"
+        ]
+      },
+      "hard_checks": {
+        "normal_known_unique_packages": true,
+        "normal_measurement_purchased": true,
+        "normal_budget_matches_and_feasible": false,
+        "normal_hours_match_and_feasible": false,
+        "normal_shock_module_available": true,
+        "normal_shock_existing_appointments": true,
+        "normal_shock_capacity": true,
+        "normal_shock_priority": true,
+        "normal_shock_existing_first": true,
+        "normal_shock_official_outcome_unknown": true,
+        "normal_later_conservation": true,
+        "normal_later_capacity": true,
+        "normal_later_priority": true,
+        "normal_later_existing_first": true,
+        "fallback_known_unique_packages": true,
+        "fallback_measurement_purchased": true,
+        "fallback_budget_matches_and_feasible": false,
+        "fallback_hours_match_and_feasible": false,
+        "fallback_shock_module_available": true,
+        "fallback_shock_existing_appointments": true,
+        "fallback_shock_capacity": true,
+        "fallback_shock_priority": true,
+        "fallback_shock_existing_first": true,
+        "fallback_shock_official_outcome_unknown": true,
+        "fallback_later_conservation": true,
+        "fallback_later_capacity": true,
+        "fallback_later_priority": true,
+        "fallback_later_existing_first": true,
+        "audit_lower_bound": true,
+        "audit_upper_bound": true,
+        "audit_city_gate": true
+      },
+      "judges": [
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 3
+          },
+          "reason": "两案按首求助馆分层随机，改约保留原分配和七天窗；停机按整个观察窗判定，桥外事项记待核，两阶段改约配额正确，独立演练按原随机分母得出−10至+35个百分点，并因下界不正及戊馆恶化12点否决全市扩展。常态招募只列模块上限，未明确按馆周可兑现席位限招，首馆归属也不能消除跨馆溢出；候时和离队分别触发可能漏掉合并受损率达到10点的情形，且未明确证据不足时何时修正、续试或暂停。"
+        },
+        {
+          "scores": {
+            "identification": 3,
+            "measurement": 4,
+            "feasibility": 3,
+            "equity": 3,
+            "decision": 4
+          },
+          "reason": "方案按完整七天窗处理停机缺失，两轮R和L配额均算对，并以−10至+35个百分点及戊馆已复核的12点恶化否决全市扩展，同时明确紧缩结果最多支持研究馆续试。常规案未说明如何按馆周可兑现容量分配R与L邀约，两套报价也未细排人工联络和救援工时；对超时等待和未获助离队分别设10点触发线，可能漏掉合并访问受损率已恶化10点的情形。"
+        }
+      ],
+      "score_mean": 16.5,
+      "judge_gap": 1
+    }
+  }
+}
