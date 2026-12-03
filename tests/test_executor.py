@@ -155,3 +155,32 @@ def test_invalid_limits_are_rejected(tmp_path, kwargs):
 def test_empty_graph_fails(env):
     outcome = env([], FakeClient()).run()
     assert outcome.exit_code != 0
+
+
+@pytest.mark.parametrize("verdict", ["VIOLATED", "UNKNOWN"])
+@pytest.mark.parametrize("observe", [False, True])
+def test_experimental_observation_preserves_raw_phi(env, verdict, observe):
+    client = FakeClient(ok(1))
+    ex = env([task("a")], client, observed_constraints={"a": [RULE]} if observe else {})
+    ex.checks = {"a": [ConstraintCheck(RULE, verdict)]}
+    result = ex.run()
+    entry = next(e for e in ex.log.events() if e.type == "phi_evaluated")
+    assert entry.details["phi"] == ("FALSE" if verdict == "VIOLATED" else "UNKNOWN")
+    assert entry.details["decision"] == ("BLOCKED" if verdict == "VIOLATED" else "DEFERRED")
+    assert entry.details["effective_dispatch_decision"] == (
+        "READY" if observe else entry.details["decision"]
+    )
+    assert len(client.responses) == int(observe)
+    assert (result.states["a"] is TaskState.ACCEPTED) == observe
+
+
+def test_observation_does_not_bypass_undeclared_evidence(env):
+    ex = env([task("a")], FakeClient(ok(1)), observed_constraints={"a": [RULE]})
+    ex.checks = {"a": [ConstraintCheck(RULE, "VIOLATED"), ConstraintCheck("unexpected", "SATISFIED")]}
+    assert ex.run().states["a"] is TaskState.DEFERRED
+
+
+def test_observation_does_not_bypass_acceptance(env):
+    ex = env([task("a")], FakeClient([Step.success('{}')]), observed_constraints={"a": [RULE]})
+    ex.checks = {"a": [ConstraintCheck(RULE, "VIOLATED")]}
+    assert ex.run().states["a"] is TaskState.FAILED

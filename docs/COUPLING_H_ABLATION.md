@@ -1,0 +1,5 @@
+# H factor: observe-only task predicates
+
+H0 observes explicitly allowlisted experimental task constraints without enforcing their dispatch verdict. H1 uses the original FBS enforcement (empty allowlist). The full Phi report is logged unchanged; effective dispatch is separately recorded. DAG validity, dependency ACCEPTED barrier, time feasibility, leases, concurrency, missing declarations, unexpected evidence, response contracts and acceptance remain enforced. Use isolated synthetic tasks only. This is a selective ablation of task predicate enforcement, not a prompt-only scheduler and not unrestricted execution.
+
+Use a fresh state store and log for each run; never resume between factor levels. Freeze task constraints, check implementations and the allowlist before running; keep identical natural-language instructions. No worker receives shadow verdicts. The experiment runner must implement this separation, run manifests and budgets. Tests in this PR are written but not yet executed in the current environment.
